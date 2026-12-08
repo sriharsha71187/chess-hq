@@ -1,6 +1,6 @@
 # Design
 
-Chess HQ (`/kid`) has two looks. **Pawn march** is the default; **Classic** is the original kid page. The switch is at the bottom of *My army* ("Switch to the classic look"), and the classic page has a button that switches back. The choice is per device (`localStorage["chq.look"]`) and never touches progress. The parent dashboard (`/`) is unchanged.
+Chess HQ (`/kid`) has two looks. **Pawn march** is the default; **Classic** is the original kid page. The switch is at the bottom of *My army* ("Switch to the classic look"), and the classic page has a button that switches back. The choice is per device (`localStorage["chq.look"]`) and never touches progress. The parent dashboard (`/`) shares the palette and type; see *Parent & coach* below.
 
 ## Pawn march (`static/css/kidquest.css`, `static/js/kidquest.js`)
 
@@ -46,3 +46,19 @@ Six steps make one march: e2 to e8. Promotions go knight, bishop, rook, queen, t
 
 ## Classic (`static/css/style.css`, `static/js/kid.js`)
 The original page is unchanged, apart from a button at the bottom that switches back to the pawn march.
+
+## Parent & coach (`static/css/hq.css`, `overview()` in `static/js/app.js`)
+
+**Thesis.** A weekly brief, not a stats wall. It answers what parents and coaches ask, in this order: is he practicing, is he improving beyond wins and rating, what to work on next, which games to go over, and what's coming up. That follows ChessKid's parent report card (activity first), coach dashboards (rating trend, games analysed, recurring error tags) and parent guidance that warns against judging only by wins and rating points.
+
+**This week (home)**
+- *Practice*: days practiced in the last 7 days, puzzles today against the target, a mirror of his pawn march (same `march` data as the kid page), and the weekly rhythm checklist.
+- *Improving?*: four headline ratings with their 90-day change, then the habits that predict results (blunders, hanging pieces, tactics found, converting wins, losses on time) with a trend and sparkline, and the improving/slipping/steady tally.
+- *Work on next*: up to two slipping areas (biggest change first), then the engine's recurring mistakes, each linked to its Academy lesson.
+- *Games to go over*: the Game-detective queue, with the turning move, the better move and the motif.
+- *Coming up*: the next four tournaments that aren't skipped.
+- *Everything we track*: the full progress dashboard and the rating history, loaded when the drawer opens.
+
+**Navigation.** Grouped as Progress, Training, Competition and Coaching under "This week".
+
+**Look.** The kid page's paper, ink, board green, gold and violet, with Lilita One for headings and scoreboard numbers. Body text stays in the system UI face for density. Buttons have a 2px ink outline and a 3px lower edge (lighter than the kid page). Violet marks only the primary action and the active section. A dark theme (tournament hall at night) follows the system setting or the Light / dark toggle.

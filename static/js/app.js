@@ -5,7 +5,7 @@ import { renderMarkdown } from "./markdown.js";
 import { PuzzlePlayer } from "./puzzles.js";
 
 const main = document.getElementById("view");
-const tabs = document.querySelectorAll("nav.side a.tab[data-tab]");
+const tabs = document.querySelectorAll("nav.side a[data-tab]");
 
 const RATING_LABELS = {
   nwsrs: "NWSRS", uscf_regular: "USCF", uscf_quick: "USCF Quick", uscf_blitz: "USCF Blitz",
@@ -42,11 +42,17 @@ const VIEWS = {
 async function navigate(name) {
   tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === name));
   main.innerHTML = '<div class="empty">Loading…</div>';
-  try { await VIEWS[name](); }
+  main.classList.remove("hq-enter");
+  try { await VIEWS[name](); void main.offsetWidth; main.classList.add("hq-enter"); }
   catch (e) { main.innerHTML = `<div class="empty">Failed to load: ${e.message}</div>`; }
   history.replaceState(null, "", `#${name}`);
 }
 tabs.forEach(t => t.addEventListener("click", (e) => { e.preventDefault(); navigate(t.dataset.tab); }));
+// typed or linked #section changes switch views too (replaceState doesn't fire this)
+window.addEventListener("hashchange", () => {
+  const name = location.hash.slice(1);
+  if (VIEWS[name]) navigate(name);
+});
 
 document.getElementById("theme-toggle").addEventListener("click", () => {
   const cur = document.documentElement.dataset.theme;
@@ -59,94 +65,278 @@ if (localStorage.getItem("theme")) document.documentElement.dataset.theme = loca
 // ------------------------------------------------------------------ overview
 
 async function overview() {
-  const [sum, status] = await Promise.all([get("/summary"), get("/status")]);
-  const rec = sum.record || {};
-  const r30 = sum.last30 || {};
-  const ps = sum.puzzle_stats || {};
+  // A weekly brief built on what parents and coaches ask, in order:
+  // is he practicing, is he improving (beyond wins and rating), what to work
+  // on next, which games to go over, what's coming up. Everything comes from
+  // existing endpoints; nothing here changes scoring.
+  const [sum, status, kid, prog, queue, tourneys, insResp] = await Promise.all([
+    get("/summary"), get("/status"), get("/kid/home"),
+    get("/progress").catch(() => null), get("/review/queue").catch(() => []),
+    get("/tournaments").catch(() => []), get("/insights").catch(() => ({ items: [] })),
+    motifMap(),
+  ]);
+  const first = (sum.player || "Nirvaan").split(" ")[0];
+  const metrics = Object.fromEntries((prog?.groups || []).flatMap(g => g.metrics).map(m => [m.key, m]));
+  const today = new Date();
+  const weekStart = new Date(today); weekStart.setDate(today.getDate() - 6);
+  const span = `${weekStart.toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ` +
+               today.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
-  const ratingCards = Object.entries(sum.ratings || {})
-    .filter(([k]) => ["nwsrs", "uscf_regular", "lichess_rapid", "chesscom_rapid"].includes(k))
-    .map(([k, v]) => tile(RATING_LABELS[k] || k, v.rating, `as of ${fmtDate(v.date)}`));
+  const pd = metrics.practice_days;
+  const lede = kid.practiced_days_7 >= 4
+    ? `${first} practiced on ${kid.practiced_days_7} of the last 7 days. That's the habit that moves everything else.`
+    : kid.practiced_days_7 > 0
+      ? `${first} practiced on ${kid.practiced_days_7} of the last 7 days. A short puzzle set on the other days would lift the habit fastest.`
+      : `No practice logged in the last 7 days yet. Five puzzles on Chess HQ is the easiest restart.`;
 
   main.innerHTML = "";
-  main.append(...[
-    el("div", { class: "row", style: "margin-bottom:16px;flex-wrap:wrap;gap:8px" },
-      el("h1", { style: "margin:0;font-size:22px" }, `${sum.player} — Chess Central`),
-      el("div", { class: "spacer" }),
-      el("button", { class: "ghost", onclick: () => window.open("/packet", "_blank") },
-        "🖨 Coach packet"),
+  main.append(el("header", { class: "wk-head" },
+    el("div", {},
+      el("div", { class: "eyebrow" }, `This week · ${span}`),
+      el("h1", {}, `${first}'s week`),
+      el("p", { class: "lede" }, lede)),
+    el("div", { class: "actions" },
+      el("button", { class: "ghost", onclick: () => window.open("/packet", "_blank") }, "Coach packet"),
       el("button", { class: "ghost", id: "analyzeBtn" }, analysisLabel(status.analysis)),
-      el("button", { id: "syncBtn" }, "Sync games"),
-    ),
-    el("div", { class: "grid cols-4", style: "margin-bottom:14px" },
-      tile("Games", sum.games_total, `${rec.w ?? 0}W · ${rec.l ?? 0}L · ${rec.d ?? 0}D`),
-      tile("Last 30 days", r30.n ?? 0, `${r30.w ?? 0} wins`),
-      tile("Puzzle streak", `${ps.streak_days ?? 0}🔥`, `${ps.solved_today ?? 0} solved today`),
-      tile("Avg win% lost/move", sum.avg_winprob_loss ?? "—",
-        sum.moves_analyzed ? `${sum.blunders} blunders in ${sum.moves_analyzed} moves` : "run analysis"),
-      ...ratingCards,
-    ),
-    el("div", { class: "card", id: "progressBox", style: "margin-bottom:14px" },
-      el("div", { class: "mut" }, "Loading progress dashboard…")),
-    card("Rating progress", el("div", { id: "ratingChart" })),
-    !status.engine_found ? el("div", { class: "card", style: "margin-top:14px;border-left:3px solid var(--warning)" },
-      el("b", {}, "Stockfish not found. "),
-      "Install it with ", el("code", {}, "brew install stockfish"),
-      " (or drop a binary at chess-central/stockfish-bin). ",
-      "Analysis waits until the engine is available — nothing fake is recorded.") : null,
-    status.fake_analyzed > 0 ? el("div", { class: "card", style: "margin-top:14px;border-left:3px solid var(--critical)" },
-      el("b", {}, `${status.fake_analyzed} game${status.fake_analyzed === 1 ? " was" : "s were"} analyzed without Stockfish. `),
-      "Those results (and their puzzles) are unreliable. ",
-      el("button", { class: "ghost", onclick: async (ev) => {
-        ev.target.disabled = true;
-        const r = await post("/analyze/reset", { scope: "fake" });
-        toast(`${r.reset} games queued for re-analysis`);
-        navigate("overview");
-      } }, "Re-analyze with Stockfish")) : null,
-    status.analysis_errors > 0 ? el("div", { class: "card", style: "margin-top:14px;border-left:3px solid var(--warning)" },
-      el("b", {}, `${status.analysis_errors} game${status.analysis_errors === 1 ? "" : "s"} failed analysis. `),
-      status.analysis?.last_error ? el("span", { class: "mut" }, `Last error: ${status.analysis.last_error} `) : null,
-      el("button", { class: "ghost", onclick: async (ev) => {
-        ev.target.disabled = true;
-        const r = await post("/analyze/reset", { scope: "errors" });
-        toast(`${r.reset} games queued for retry`);
-        navigate("overview");
-      } }, "Retry failed")) : null,
-    el("div", { style: "margin-top:14px" }),
-    card("This week's rhythm", el("div", { id: "rhythmBox" })),
-    el("div", { style: "margin-top:14px" }),
-    card("Top insights", el("div", { id: "topInsights" })),
-  ].filter(Boolean));
-  renderRhythm(document.getElementById("rhythmBox"));
-  renderProgress(document.getElementById("progressBox"));
+      el("button", { id: "syncBtn" }, "Sync games"))));
+
+  // engine/analysis problems first: they make every number below wrong
+  if (!status.engine_found) main.append(el("div", { class: "card wk-sec wk-alert" },
+    el("b", {}, "Stockfish not found. "), "Install it with ", el("code", {}, "brew install stockfish"),
+    " (or drop a binary at chess-central/stockfish-bin). Analysis waits until the engine is available."));
+  if (status.fake_analyzed > 0) main.append(el("div", { class: "card wk-sec wk-alert bad" },
+    el("b", {}, `${status.fake_analyzed} game${status.fake_analyzed === 1 ? " was" : "s were"} analyzed without Stockfish. `),
+    "Those results and their puzzles are unreliable. ",
+    el("button", { class: "ghost", onclick: async (ev) => {
+      ev.target.disabled = true;
+      const r = await post("/analyze/reset", { scope: "fake" });
+      toast(`${r.reset} games queued for re-analysis`); navigate("overview");
+    } }, "Re-analyze with Stockfish")));
+  if (status.analysis_errors > 0) main.append(el("div", { class: "card wk-sec wk-alert" },
+    el("b", {}, `${status.analysis_errors} game${status.analysis_errors === 1 ? "" : "s"} failed analysis. `),
+    status.analysis?.last_error ? el("span", { class: "mut" }, `Last error: ${status.analysis.last_error} `) : null,
+    el("button", { class: "ghost", onclick: async (ev) => {
+      ev.target.disabled = true;
+      const r = await post("/analyze/reset", { scope: "errors" });
+      toast(`${r.reset} games queued for retry`); navigate("overview");
+    } }, "Retry failed")));
+
+  const grid = el("div", { class: "wk-grid" },
+    practiceSection(kid, metrics, pd),
+    improveSection(prog, metrics),
+    focusSection(prog, insResp.items || []),
+    reviewSection(queue),
+    comingSection(tourneys));
+  main.append(grid);
+
+  const all = el("details", { class: "card wk-all" },
+    el("summary", {}, "Everything we track",
+      el("small", {}, prog ? `${(prog.summary?.better ?? 0) + (prog.summary?.worse ?? 0) + (prog.summary?.flat ?? 0)} areas, ratings and the lesson check` : "")),
+    el("div", { class: "inner" },
+      el("div", { id: "progressBox" }, el("div", { class: "mut" }, "Loading…")),
+      el("h2", { style: "margin:22px 0 10px" }, "Rating history"),
+      el("div", { id: "ratingChart" })));
+  let filled = false;
+  all.addEventListener("toggle", async () => {
+    if (!all.open || filled) return;
+    filled = true;
+    renderProgress(document.getElementById("progressBox"));
+    const hist = await get("/ratings");
+    const bySource = {};
+    for (const r of hist) (bySource[r.source] ??= []).push({ x: new Date(r.date), y: r.rating });
+    const prefer = ["uscf_regular", "nwsrs", "chesscom_rapid", "lichess_rapid"];
+    lineChart(document.getElementById("ratingChart"), prefer.filter(s => bySource[s]?.length)
+      .map(s => ({ name: RATING_LABELS[s], points: bySource[s] })));
+  });
+  main.append(all);
+  renderRhythm(document.getElementById("rhythmBox"), { compact: true });
 
   const syncBtn = document.getElementById("syncBtn");
   syncBtn.addEventListener("click", async () => {
     try { await post("/sync"); trackSync(syncBtn); }
     catch (e) { toast(`Sync failed to start: ${e.message}`); }
   });
-  // page (re)loaded while a sync is in flight? keep showing progress
   get("/sync/status").then(s => { if (s.running) trackSync(syncBtn); }).catch(() => {});
   const analyzeBtn = document.getElementById("analyzeBtn");
   analyzeBtn.addEventListener("click", async () => {
     await post("/analyze"); toast("Analysis started"); navigate("overview");
   });
   if (status.analysis?.running) trackAnalysis(analyzeBtn);
+}
 
-  const hist = await get("/ratings");
-  const bySource = {};
-  for (const r of hist) (bySource[r.source] ??= []).push({ x: new Date(r.date), y: r.rating });
-  const prefer = ["lichess_rapid", "chesscom_rapid", "nwsrs", "uscf_regular"];
-  const series = prefer.filter(s => bySource[s]?.length)
-    .map(s => ({ name: RATING_LABELS[s], points: bySource[s] })).slice(0, 4);
-  lineChart(document.getElementById("ratingChart"), series);
+function section(cls, title, question, more, ...body) {
+  return el("section", { class: `card wk-sec ${cls}` },
+    el("header", {}, el("h2", {}, title),
+      question ? el("span", { class: "q" }, question) : null,
+      more ? el("a", { class: "more", href: `#${more[0]}`, onclick: (e) => {
+        e.preventDefault(); navigate(more[0]); } }, more[1]) : null),
+    ...body);
+}
 
-  const [insResp] = await Promise.all([get("/insights"), motifMap()]);
-  const ins = insResp.items;
-  const top = ins.slice(0, 4);
-  const box = document.getElementById("topInsights");
-  box.innerHTML = top.length ? "" : '<div class="empty">Sync + analyze games to unlock coaching insights.</div>';
-  top.forEach(i => box.append(insightCard(i)));
+function plural(n, word) { return `${n} ${word}${n === 1 ? "" : "s"}`; }
+
+function withUnit(v, m) {
+  if (v == null) return "—";
+  if (m.unit === "%" || m.unit.startsWith("% ")) return `${v}%${m.unit.slice(1)}`;
+  return m.unit === "move #" ? `move ${v}` : `${v} ${m.unit}`;
+}
+
+function trendWord(m) {
+  if (!m || m.trend == null) return null;
+  return { better: ["up", "▲ improving"], worse: ["down", "▼ slipping"], flat: ["flat", "● steady"] }[m.trend];
+}
+
+function practiceSection(kid, metrics, pd) {
+  const march = kid.march || {};
+  const PIECE = { N: "Knight", B: "Bishop", R: "Rook", Q: "Queen" };
+  const GLYPH = { N: "♘", B: "♗", R: "♖", Q: "♕" };
+  const file = el("div", { class: "mini-file", "aria-hidden": "true" },
+    ...[2, 3, 4, 5, 6, 7, 8].map(r => el("b", {
+      class: r === march.rank ? "pip" : r === 8 ? "goal" : "" },
+      r === march.rank ? "♙" : r === 8 ? GLYPH[march.next_piece] || "" : "")));
+  const pw = metrics.puzzles_per_week;
+  const army = Object.values(march.collected || {}).reduce((a, b) => a + b, 0);
+  return section("wk-practice", "Practice", "Is he putting in the work?", ["puzzles", "Puzzles →"],
+    el("div", { class: "pr-row" },
+      el("div", { class: "pr-cell" },
+        el("div", { class: "k" }, "Days practiced"),
+        el("div", { class: "v" }, String(kid.practiced_days_7 ?? 0), el("small", {}, "of last 7")),
+        el("div", { class: "days", "aria-hidden": "true" },
+          ...Array.from({ length: 7 }, (_, i) => el("i", { class: i < (kid.practiced_days_7 || 0) ? "on" : "" }))),
+        pd?.previous != null ? el("div", { class: "s" },
+          `${pd.current}/week over 4 weeks (was ${pd.previous})`) : null),
+      el("div", { class: "pr-cell" },
+        el("div", { class: "k" }, "Puzzles today"),
+        el("div", { class: "v" }, String(kid.solved_today ?? 0), el("small", {}, `of ${kid.daily_target}`)),
+        el("div", { class: "s" }, pw ? `${pw.current} a week lately` : ""),
+        el("div", { class: "s" }, `${kid.review_queue ?? 0} Game-detective case${kid.review_queue === 1 ? "" : "s"} waiting`)),
+      el("div", { class: "pr-cell" },
+        el("div", { class: "k" }, "His pawn march"),
+        el("div", { class: "v" }, `e${march.rank ?? 2}`,
+          el("small", {}, `${march.to_promotion ?? 6} to a ${PIECE[march.next_piece] || "Knight"}`)),
+        file,
+        el("div", { class: "s" },
+          `${plural(march.steps ?? 0, "step")}: ${plural(march.sources?.puzzle_days ?? 0, "puzzle day")}, ` +
+          `${plural(march.sources?.lessons ?? 0, "lesson")}, ${plural(march.sources?.reviews ?? 0, "review")}` +
+          (army ? ` · army of ${army}` : "")))),
+    el("div", { class: "pr-rhythm" },
+      el("div", { class: "rh-title" }, "This week's rhythm"),
+      el("div", { id: "rhythmBox" })));
+}
+
+function improveSection(prog, metrics) {
+  if (!prog) return section("wk-improve", "Improving?", null, null,
+    el("div", { class: "empty" }, "Sync and analyze games to see trends."));
+  const pick = ["uscf_regular", "nwsrs", "chesscom_rapid", "lichess_rapid"];
+  const rs = pick.map(k => prog.ratings.find(r => r.source === k)).filter(Boolean);
+  const ratings = el("div", { class: "rt-row" }, ...rs.map(r => {
+    const sp = el("div");
+    const cls = r.change == null ? "flat" : r.change > 0 ? "up" : r.change < 0 ? "down" : "flat";
+    const node = el("div", { class: "rt" },
+      el("div", { class: "n" }, RATING_LABELS[r.source] || r.source),
+      el("div", { class: "r" }, String(r.rating)),
+      el("div", { class: `c ${cls}` }, r.change == null ? `as of ${fmtDate(r.date)}`
+        : `${r.change > 0 ? "+" : ""}${r.change} in ${prog.window_days} days`),
+      sp);
+    sparkline(sp, r.series.map(x => ({ label: fmtDate(x.date), value: x.value })),
+      { color: cls === "down" ? "var(--critical)" : "var(--series-3)", height: 34 });
+    return node;
+  }));
+  // the habits coaches watch: safety, tactics, converting, composure
+  const keys = ["blunders", "hanging", "found_rate", "conversion", "time_losses"];
+  const rows = keys.map(k => metrics[k]).filter(m => m && m.current != null).map(m => {
+    const tw = trendWord(m);
+    const sp = el("div", { class: "sp" });
+    const node = el("div", { class: "hb" },
+      el("div", { class: "t" }, m.title, el("small", {}, m.help)),
+      el("div", { class: "num" }, el("b", {}, fmtMetric(m.current, m)), " ",
+        el("span", { class: "mut", style: "display:inline" }, m.unit),
+        tw ? el("span", { class: tw[0] }, `${tw[1]} · was ${fmtMetric(m.previous, m)}`) : null),
+      sp);
+    sparkline(sp, m.series.map(x => ({ label: monthLabel(x.month), value: x.value })),
+      { color: m.trend === "worse" ? "var(--critical)" : m.trend === "better" ? "var(--good)" : "var(--series-1)",
+        height: 30, unit: m.unit.startsWith("%") ? "%" : "" });
+    return node;
+  });
+  const s = prog.summary || {};
+  return section("wk-improve", "Improving?", `Last ${prog.window_days} days vs the ${prog.window_days} before`, null,
+    ratings,
+    el("div", { class: "hb-title" }, "How he plays, not just results"),
+    el("div", { class: "hb-list" }, ...rows),
+    el("div", { class: "tally" },
+      el("span", { class: "up" }, `▲ ${s.better ?? 0} improving`),
+      el("span", { class: "down" }, `▼ ${s.worse ?? 0} slipping`),
+      el("span", { class: "flat" }, `● ${s.flat ?? 0} steady`),
+      el("a", { href: "#", style: "margin-left:auto", onclick: (e) => {
+        e.preventDefault(); const d = document.querySelector(".wk-all"); d.open = true;
+        d.scrollIntoView({ behavior: "smooth", block: "start" }); } }, "See all areas →")));
+}
+
+function focusSection(prog, insights) {
+  // slipping areas first (measured), then the engine's weakest patterns
+  const slipping = (prog?.groups || []).flatMap(g => g.metrics)
+    .filter(m => m.trend === "worse" && m.current != null)
+    .sort((a, b) => Math.abs(b.delta || 0) - Math.abs(a.delta || 0));
+  const items = [];
+  for (const m of slipping.slice(0, 2)) items.push({
+    cls: "slipping", tag: "Slipping", title: m.title,
+    text: `${withUnit(m.current, m)} now, was ${withUnit(m.previous, m)}. ${m.help}`,
+    lesson: m.lesson, games: m.drill ? m : null });
+  for (const i of insights.filter(i => i.kind !== "strength")) {
+    if (items.length >= 4) break;
+    const tag = (i.key || "").startsWith("motif_") ? i.key.slice(6) : null;
+    items.push({ cls: i.kind, tag: i.kind === "weakness" ? "Recurring mistake" : "Opportunity",
+      title: i.title, text: i.detail, lesson: tag && MOTIF_MAP ? MOTIF_MAP[tag] : null });
+  }
+  const list = el("div", { class: "fx" }, ...items.map((it, n) => el("div", { class: `fx-item ${it.cls}` },
+    el("div", { class: "ix" }, String(n + 1)),
+    el("div", {},
+      el("div", { class: "tag" }, it.tag),
+      el("h3", {}, it.title),
+      el("p", {}, it.text),
+      el("div", { class: "acts" },
+        it.lesson ? el("a", { href: "#", onclick: (e) => {
+          e.preventDefault(); openLesson(main, navigate, it.lesson.lesson_id); } }, `Lesson: ${it.lesson.title}`) : null,
+        it.games ? el("a", { href: "#", onclick: (e) => {
+          e.preventDefault(); const d = document.querySelector(".wk-all"); d.open = true;
+          setTimeout(() => showMetricGames(it.games, document.querySelector(".prog-drill") || main), 400);
+        } }, "See the games") : null)))));
+  return section("wk-focus", "Work on next", "Pick one for this week's lessons", ["insights", "All insights →"],
+    items.length ? list : el("div", { class: "empty" }, "Nothing stands out. Keep the habit going."));
+}
+
+function reviewSection(queue) {
+  const PLAT = { chesscom: "Chess.com", lichess: "Lichess", otb: "Over the board" };
+  const list = el("div", { class: "rv" }, ...queue.slice(0, 5).map(q => el("button", {
+    class: "rv-item", type: "button", onclick: () => gameDetail(q.game_id) },
+    el("div", {}, el("span", { class: "who" }, `vs ${q.opponent || "?"}`),
+      " ", el("span", { class: "when" }, `${fmtDate(q.played_at)} · ${PLAT[q.platform] || q.platform || ""}`)),
+    el("span", { class: "drop", title: "Winning chances lost on that move" }, `−${q.drop_pct}%`),
+    el("div", { class: "what" }, `Move ${q.move_number}: played `, el("code", {}, q.played),
+      ", better was ", el("code", {}, q.better),
+      ...(q.motifs || []).slice(0, 2).map(t => el("span", { class: "motif" }, t.replace(/_/g, " ")))))));
+  return section("wk-review", "Games to go over", "Losses where one move turned it", ["games", "All games →"],
+    queue.length ? list : el("div", { class: "empty" }, "No losses waiting for review."),
+    queue.length ? el("div", { class: "rv-note" },
+      "He can do these himself in Game detective on Chess HQ, or sit with him and ask what he was worried about on that move.") : null);
+}
+
+function comingSection(rows) {
+  const today = new Date().toISOString().slice(0, 10);
+  const next = rows.filter(t => t.starts_at && t.starts_at >= today && t.status !== "skipped")
+    .sort((a, b) => a.starts_at.localeCompare(b.starts_at)).slice(0, 4);
+  return section("wk-coming", "Coming up", null, ["tournaments", "Tournaments →"],
+    next.length ? el("div", { class: "cm" }, ...next.map(t => {
+      const d = new Date(`${t.starts_at}T12:00:00`);
+      return el("div", { class: "cm-item" },
+        el("div", { class: "cm-date" },
+          el("span", { class: "m" }, d.toLocaleDateString(undefined, { month: "short" })),
+          el("span", { class: "d" }, String(d.getDate()))),
+        el("div", {},
+          el("div", { class: "nm" }, t.url ? el("a", { href: t.url, target: "_blank", rel: "noopener" }, t.name) : t.name,
+            t.status && t.status !== "new" ? el("span", { class: "st" }, t.status) : null),
+          el("div", { class: "meta" }, [t.city, t.sections].filter(Boolean).join(" · "))));
+    })) : el("div", { class: "empty" }, "No upcoming events listed. Refresh on the Tournaments page."));
 }
 
 function analysisLabel(a) {
@@ -217,7 +407,7 @@ async function renderProgress(box) {
   const s = p.summary || {};
   box.append(
     el("div", { class: "row", style: "align-items:baseline;gap:12px;flex-wrap:wrap" },
-      el("h2", { style: "margin:0;font-size:16px" }, "Progress dashboard"),
+      el("h2", { style: "margin:0;font-size:16px" }, "All tracked areas"),
       el("span", { class: "mut" },
         `Last ${p.window_days} days vs the ${p.window_days} days before ` +
         `(practice: last ${p.activity_days} days) · ${p.analyzed_games} of ${p.games} games analyzed`)),
