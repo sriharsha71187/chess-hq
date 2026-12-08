@@ -250,6 +250,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
     if "reviewed_at" not in cols("games"):
         # guided loss review completed (kid found the turning point)
         conn.execute("ALTER TABLE games ADD COLUMN reviewed_at TEXT")
+    if "kid_reviewed_at" not in cols("games"):
+        # set only when the kid closed the Game detective case himself
+        # (reviewed_at is also set for losses with nothing decisive to learn)
+        conn.execute("ALTER TABLE games ADD COLUMN kid_reviewed_at TEXT")
     if "completed" not in cols("puzzle_attempts"):
         # completed = the puzzle was finished (with or without help);
         # correct = first-try clean solve (drives spaced repetition)

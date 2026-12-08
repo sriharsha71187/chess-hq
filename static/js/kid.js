@@ -4,11 +4,14 @@ import { get, post, el, fmtDate } from "./api.js";
 import { academyView, openLesson } from "./academy.js";
 import { sparkline } from "./charts.js";
 import { PuzzlePlayer } from "./puzzles.js";
+import * as Quest from "./kidquest.js";
 
 const main = document.getElementById("view");
 
+// Two looks: the Kingdom quest map (default, js/kidquest.js) and this classic
+// page. The choice is per device; both read and write the same progress.
 const navigate = (name) => {
-  if (name === "academy") renderAcademy();
+  if (name === "academy") (Quest.on() ? Quest.academy() : renderAcademy());
   else render();
 };
 
@@ -120,6 +123,7 @@ async function renderPowers(box) {
 }
 
 async function render() {
+  if (Quest.on()) return Quest.home();
   const home = await get("/kid/home");
   main.innerHTML = "";
 
@@ -180,6 +184,10 @@ async function render() {
           el("div", { class: "e" }, b.emoji),
           el("div", { class: "n" }, b.name),
           el("div", { class: "h" }, b.earned_at ? fmtDate(b.earned_at) : b.how))))),
+
+    el("div", { style: "text-align:center;margin-top:22px" },
+      el("button", { class: "ghost", onclick: () => { Quest.setLook("quest"); render(); } },
+        "♟ Switch to the pawn march look")),
   );
 
   renderPowers(document.getElementById("kidPowers"));
@@ -189,4 +197,5 @@ async function render() {
   player.start(await get("/puzzles/daily"));
 }
 
+Quest.init({ main, classic: () => render(), navigate });
 render();

@@ -7,10 +7,13 @@ import { PuzzlePlayer } from "./puzzles.js";
 const LEVEL_NAMES = { 1: "Rookie", 2: "Improver", 3: "Advanced" };
 
 // Deep link: open one lesson directly (used by "learn this" links elsewhere).
-export async function openLesson(main, navigate, lessonId) {
+// opts (kid quest look): embedded hides the back-to-track button, onDone
+// replaces "back to the track" once the lesson is finished, finishView
+// draws the end of the drills.
+export async function openLesson(main, navigate, lessonId, opts = {}) {
   const l = await get(`/learn/lesson/${lessonId}`);
   await lessonView(lessonId,
-    { id: l.track_id, title: l.track_title, emoji: l.track_emoji }, main, navigate);
+    { id: l.track_id, title: l.track_title, emoji: l.track_emoji }, main, navigate, opts);
 }
 
 export async function academyView(main, navigate) {
@@ -53,7 +56,7 @@ function trackCard(t, recLevel, main, navigate) {
   return card;
 }
 
-async function trackView(t, main, navigate) {
+export async function trackView(t, main, navigate) {
   const data = await get("/learn");                    // fresh progress
   const track = data.tracks.find(x => x.id === t.id) || t;
   main.innerHTML = "";
@@ -83,12 +86,13 @@ async function trackView(t, main, navigate) {
   main.append(list);
 }
 
-async function lessonView(lessonId, track, main, navigate) {
+async function lessonView(lessonId, track, main, navigate, opts = {}) {
   const l = await get(`/learn/lesson/${lessonId}`);
+  const finished = () => (opts.onDone ? opts.onDone(l) : trackView(track, main, navigate));
   main.innerHTML = "";
   main.append(
-    el("div", { class: "row", style: "margin-bottom:14px" },
-      el("button", { class: "ghost", onclick: () => trackView(track, main, navigate) },
+    el("div", { class: "row lesson-head", style: "margin-bottom:14px" },
+      opts.embedded ? null : el("button", { class: "ghost", onclick: () => trackView(track, main, navigate) },
         `← ${l.track_title}`),
       el("h1", { style: "margin:0;font-size:20px" }, l.title),
       l.done ? el("span", { class: "pill win" }, "completed") : null));
@@ -113,7 +117,8 @@ async function lessonView(lessonId, track, main, navigate) {
           toast("Lesson complete! 🎓");
         } catch (e) {}
       },
-      onSetDone: () => trackView(track, main, navigate),
+      onSetDone: finished,
+      finishView: opts.finishView || null,
     });
     player.start(l.drills.map((d, i) => ({
       id: null, fen: d.fen, solution: d.solution, themes: [],
@@ -127,7 +132,7 @@ async function lessonView(lessonId, track, main, navigate) {
     btn.addEventListener("click", async () => {
       await post(`/learn/lesson/${l.id}/complete`, {});
       toast("Lesson complete! 🎓");
-      trackView(track, main, navigate);
+      finished();
     });
     main.append(btn);
   }

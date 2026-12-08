@@ -56,7 +56,9 @@ def queue(limit: int = 5) -> list[dict]:
     return out
 
 
-def mark(game_id: int) -> None:
+def mark(game_id: int, by_kid: bool = False) -> None:
+    now = util.now_iso()
     with db.tx() as conn:
-        conn.execute("UPDATE games SET reviewed_at=? WHERE id=?",
-                     (util.now_iso(), game_id))
+        conn.execute("UPDATE games SET reviewed_at=? WHERE id=?", (now, game_id))
+        if by_kid:
+            conn.execute("UPDATE games SET kid_reviewed_at=? WHERE id=?", (now, game_id))

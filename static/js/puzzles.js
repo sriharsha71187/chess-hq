@@ -20,9 +20,12 @@ const NUDGE = ["Not that one — look again", "Almost — try another idea", "Th
 
 export class PuzzlePlayer {
   constructor(container, { kid = false, onSetDone = null, onSolved = null,
-                           onFinished = null } = {}) {
+                           onFinished = null, finishView = null } = {}) {
     this.root = container;
     this.kid = kid;
+    // finishView({solved, firstTry, total, done}) -> element: lets a caller
+    // (the kid quest look) draw its own end-of-set screen
+    this.finishView = finishView;
     this.onSetDone = onSetDone;
     this.onSolved = onSolved;
     this.onFinished = onFinished;
@@ -218,6 +221,11 @@ export class PuzzlePlayer {
     const total = this.queue.length;
     if (this.onFinished) this.onFinished(this.firstTryCount, total);
     this.root.innerHTML = "";
+    if (this.finishView) {
+      this.root.append(this.finishView({ solved: this.solvedCount, firstTry: this.firstTryCount,
+        total, done: () => { if (this.onSetDone) this.onSetDone(); } }));
+      return;
+    }
     this.root.append(el("div", { class: "pz-finish" },
       el("div", { class: "big-emoji" }, this.firstTryCount === total ? "🏆" : "🌟"),
       el("h2", {}, this.kid ? "Set complete — amazing work!" : "Set complete"),
