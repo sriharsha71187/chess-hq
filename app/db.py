@@ -20,7 +20,7 @@ _schema_lock = threading.Lock()
 # Bump when SCHEMA/_migrate change. Connections check this cheaply (a read)
 # and skip all setup when current — so request threads never take a write
 # lock just to connect, and page loads can't stall behind the analysis worker.
-SCHEMA_VERSION = 3   # v3: partial index for the analysis worker's claim query
+SCHEMA_VERSION = 4   # v4: games.kid_reviewed_at (pawn march); v3: partial index for the worker claim query
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS games (
