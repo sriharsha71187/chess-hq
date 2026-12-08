@@ -64,7 +64,7 @@ export class Board {
     this.grid.innerHTML = "";
     this.cells.clear();
     for (const sq of this._squares()) {
-      const dark = (sq.charCodeAt(0) - 97 + +sq[1]) % 2 === 0;
+      const dark = (sq.charCodeAt(0) - 97 + +sq[1]) % 2 === 1; // a1 is dark
       const cell = document.createElement("div");
       cell.className = `bsq ${dark ? "dark" : "light"}`;
       cell.dataset.sq = sq;

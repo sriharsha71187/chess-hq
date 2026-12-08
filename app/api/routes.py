@@ -505,7 +505,7 @@ def review_queue():
 @router.post("/review/{game_id}/done")
 def review_done(game_id: int):
     from ..coach import review
-    review.mark(game_id)
+    review.mark(game_id, by_kid=True)
     return {"ok": True}
 
 
@@ -541,7 +541,7 @@ def journal_add(body: dict = Body(...)):
 
 @router.get("/kid/home")
 def kid_home():
-    from ..coach import review
+    from ..coach import march, review
     stats = scheduler.stats()
     recent = db.rows(
         "SELECT result, opponent_name, played_at FROM games ORDER BY played_at DESC LIMIT 5")
@@ -576,6 +576,7 @@ def kid_home():
         "review_queue": len(review.queue(limit=3)),
         "coach_note": _kid_coach_note(),
         "game_note": _kid_game_note(),
+        "march": march.summary(),
     }
 
 

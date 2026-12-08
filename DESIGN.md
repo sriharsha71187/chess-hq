@@ -1,0 +1,48 @@
+# Design
+
+Chess HQ (`/kid`) has two looks. **Pawn march** is the default; **Classic** is the original kid page. The switch is at the bottom of *My army* ("Switch to the classic look"), and the classic page has a button that switches back. The choice is per device (`localStorage["chq.look"]`) and never touches progress. The parent dashboard (`/`) is unchanged.
+
+## Pawn march (`static/css/kidquest.css`, `static/js/kidquest.js`)
+
+**Thesis.** Effort you can see on a chessboard. His buddy Pip, a gold pawn with a face, stands on the e-file of his own board. Every real piece of practice moves Pip one rank. On the eighth rank Pip promotes and the new piece joins his army on the back rank. Rating, speed and win/loss never move him.
+
+**Where the steps come from** (`app/coach/march.py`, returned as `march` in `/kid/home`):
+- a day with at least 3 finished puzzles (or the daily target, if lower);
+- every lesson completed;
+- every Game-detective case closed from the kid page (`games.kid_reviewed_at`).
+
+Six steps make one march: e2 to e8. Promotions go knight, bishop, rook, queen, then round again. The pieces fill b1, c1, a1, d1, g1, f1, h1; after seven, the rest are shown as reserves. Everything is computed from records the app already keeps, so a new device shows the same march. The browser remembers only which steps it has already animated (`chq.march.seen`) and the day's plan (`chq.questday`).
+
+**Structure**
+- **March (home).** The HUD shows his name, days practiced this week as seven squares (a soft streak, not a chain) and total wins. Next to it are the board and a panel:
+  - Pip's speech bubble, holding the one big **Start** button;
+  - a six-pip "To promotion" meter;
+  - "Today's moves": Puzzles, then Game detective (when a case is waiting), then today's lesson. The lesson is the current mission's lesson if there is one. Each move carries a "+1 step" tag and turns "Stepped" when it is done.
+  - the coach's note sheet and the coach line.
+- **A move is a level.** It runs the same puzzle player, detective and lesson views as the classic page. It ends on a level-clear card where Pip cheers, then "Back to my march". Stars are for habits: one for finishing, one for solving every position without "Show me", and one for getting at least half right on the first try.
+- **Academy.** Shows lessons done, the track rooms, and today's pick tagged. It opens the same track and lesson views.
+- **My army.** Shows the back rank, where each step came from, missions with Practice buttons, "My chess powers" sparklines, the trophy shelf, and the switch to Classic.
+
+**Signature moment.** Back on the march after a level, Pip hops up the file one rank per new step. When a step reaches e8, he walks to the goal square and glows. The **Promotion!** card shows the new piece. "Into my army" drops the piece onto its back-rank square, and a new Pip rises on e2.
+
+**Palette**
+- Warm tournament-hall paper `#f7f3ea` with warm ink `#23201a`.
+- The board: tournament green and cream, `#7fa66a` and `#f4f1e4`, with a1 dark. Violet `#7c3aed` (the Chess HQ icon) is used only for the one thing to press: Start, the next move, and the current dock tab.
+- Gold `#ffc928` for Pip, footprints, promotion and the goal square.
+- A correct answer is green with a check, and "Getting stronger" is green. Right and wrong are never shown by colour alone.
+- Shared tokens (`--page`, `--accent`, `--board-light`…) are remapped under `body.ui-quest`, so reused views join the look.
+
+**Type.** Lilita One for game lettering. Andika, designed for early readers, for anything he reads. Chess pieces use the system chess glyphs: white pieces have an ink outline, and the next piece waits as a faint gold glyph on e8.
+
+**Controls.** A 2.5px ink outline and a solid lower edge (`0 4px 0 ink`) that sinks 3px on press. Tap targets are at least 48px. Hover effects apply only on fine pointers.
+
+**Motion**
+- Strong ease-out `cubic-bezier(.23,1,.32,1)` for entrances; ease-in-out for Pip's walk, about 520ms per hop.
+- Stars stagger at 160ms. The sheet uses the iOS drawer curve.
+- Screens fade (opacity only), because a transform would capture the fixed dock.
+- Under `prefers-reduced-motion`, the walk and all loops stop and only the promotion card appears.
+
+**Art.** Pip is inline SVG. There are no image assets. Emoji appear only as content (track icons, badges, missions).
+
+## Classic (`static/css/style.css`, `static/js/kid.js`)
+The original page is unchanged, apart from a button at the bottom that switches back to the pawn march.
