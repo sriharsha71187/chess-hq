@@ -322,7 +322,12 @@ if __name__ == "__main__":
         with httpx.Client(timeout=30, headers={**HEADERS, "Accept": "application/json"},
                           follow_redirects=True) as c:
             for host in USCF_API_HOSTS:
-                r = c.get(f"{host}/api/v1/members/{uid}")
+                url = f"{host}/api/v1/members/{uid}"
+                try:
+                    r = c.get(url)
+                except httpx.HTTPError as e:
+                    print(f"--- {url} -> unreachable ({_short(e)})")
+                    continue
                 print(f"--- {r.url} -> HTTP {r.status_code}")
                 print(r.text[:4000])
     else:

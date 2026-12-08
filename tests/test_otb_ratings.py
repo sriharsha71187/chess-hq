@@ -114,3 +114,14 @@ def test_unparsed_payload_reports_shape(fake_http):
         200, {"id": "33201208", "stuff": [{"weird": 1}]})
     out = ratings.sync_uscf()
     assert not out["ok"] and "stuff" in out["payload_shape"]
+
+
+def test_uscf_live_payload_2026_12():
+    # The real ratings-api.uschess.org shape (Dec 2026): unrated systems have no "rating".
+    data = {"rank": 37461, "ratings": [
+        {"rating": 830, "ratingSystem": "R", "gamesPlayed": 10, "isProvisional": True, "floor": 134},
+        {"rating": 792, "ratingSystem": "Q", "gamesPlayed": 10, "isProvisional": True, "floor": 134},
+        {"ratingSystem": "B", "isProvisional": True},
+        {"ratingSystem": "OR", "isProvisional": True},
+    ], "id": "1"}
+    assert ratings.parse_uscf_ratings(data) == {"uscf_regular": 830, "uscf_quick": 792}
