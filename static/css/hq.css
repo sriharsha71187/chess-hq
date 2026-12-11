@@ -356,3 +356,9 @@ body.hq .rv-item:active:not(:disabled) { transform: none; box-shadow: none; }
 }
 /* wide tables scroll inside their card instead of pushing the page sideways */
 body.hq .card:has(> table.data) { overflow-x: auto; }
+
+/* strategy training chips: quiet cards, gold when picked (violet stays for Start) */
+body.hq .tr-chip { box-shadow: 0 2px 0 var(--ink); text-align: left; }
+body.hq .tr-chip[aria-pressed="true"],
+body.hq .tr-chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--gold-wash); border-color: var(--gold-deep); }
+body.hq .tr-chip[aria-pressed="true"] .tr-check { color: var(--gold-deep); }

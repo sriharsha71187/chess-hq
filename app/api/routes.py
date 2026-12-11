@@ -406,6 +406,25 @@ def practice_puzzles(theme: str | None = None, game_id: int | None = None,
     return scheduler.practice_set(theme=theme, game_id=game_id, limit=limit)
 
 
+# Strategy training: pick ideas (forks, pins...) and train on them.
+@router.get("/training/strategies")
+def training_strategies():
+    from ..puzzles import training
+    return training.catalog()
+
+
+@router.get("/training/set")
+def training_set(strategies: str, limit: int = 8, source: str = "all"):
+    from ..puzzles import training
+    return training.training_set(strategies, limit=limit, source=source)
+
+
+@router.get("/training/mistakes")
+def training_mistakes(strategies: str, limit: int = 10):
+    from ..puzzles import training
+    return training.mistakes(strategies, limit=limit)
+
+
 @router.post("/puzzles/{puzzle_id}/attempt")
 def puzzle_attempt(puzzle_id: int, body: dict = Body(...)):
     result = scheduler.record_attempt(

@@ -20,7 +20,7 @@ _schema_lock = threading.Lock()
 # Bump when SCHEMA/_migrate change. Connections check this cheaply (a read)
 # and skip all setup when current — so request threads never take a write
 # lock just to connect, and page loads can't stall behind the analysis worker.
-SCHEMA_VERSION = 4   # v4: games.kid_reviewed_at (pawn march); v3: partial index for the worker claim query
+SCHEMA_VERSION = 5   # v5: puzzles.strategies (strategy training); v4: games.kid_reviewed_at (pawn march); v3: partial index for the worker claim query
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS games (
@@ -101,6 +101,7 @@ CREATE TABLE IF NOT EXISTS puzzles (
     reps INTEGER DEFAULT 0,
     lapses INTEGER DEFAULT 0,
     retired INTEGER DEFAULT 0,
+    strategies TEXT,                     -- JSON list: fork, pin, skewer... (puzzles/strategies.py)
     UNIQUE(game_id, ply, source)
 );
 CREATE INDEX IF NOT EXISTS idx_puzzles_due ON puzzles(due_at);
@@ -254,6 +255,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
         # set only when the kid closed the Game detective case himself
         # (reviewed_at is also set for losses with nothing decisive to learn)
         conn.execute("ALTER TABLE games ADD COLUMN kid_reviewed_at TEXT")
+    if "strategies" not in cols("puzzles"):
+        # what idea each puzzle's solution uses; NULL = not tagged yet
+        # (strategies.backfill() tags them on first use)
+        conn.execute("ALTER TABLE puzzles ADD COLUMN strategies TEXT")
     if "completed" not in cols("puzzle_attempts"):
         # completed = the puzzle was finished (with or without help);
         # correct = first-try clean solve (drives spaced repetition)

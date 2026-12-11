@@ -11,8 +11,9 @@
 // API calls and players as the classic page, which stays one tap away.
 import { get, post, el, fmtDate } from "./api.js";
 import { openLesson, trackView } from "./academy.js";
-import { PuzzlePlayer, THEME_LABELS } from "./puzzles.js";
+import { PuzzlePlayer } from "./puzzles.js";
 import { sparkline } from "./charts.js";
+import { strategyTrainer } from "./training.js";
 
 const LOOK_KEY = "chq.look";
 const DAY_KEY = "chq.questday";
@@ -369,13 +370,9 @@ async function playPuzzles() {
 }
 
 // ---------------------------------------------------------------- Puzzles room
-// Every puzzle here is a moment from one of his own games. He can practise one
-// mistake pattern, or replay the mistakes from one game. Attempts go through
+// Every puzzle here is a moment from one of his own games. He can train a
+// strategy (js/training.js), or replay the mistakes from one game. Attempts go through
 // the same API as the daily set, so they count for the march and for review.
-const THEME_ICON = {
-  missed_mate: "🎯", missed_capture: "💰", missed_fork: "🍴", missed_check_tactic: "⚡",
-  moved_en_prise: "🛡️", left_piece_hanging: "👀", allowed_fork: "🔱", got_mated: "🏰", back_rank: "🧱",
-};
 const fromRoom = { back: () => puzzleRoom(), backLabel: "Back to puzzles" };
 async function playSet({ title, sub, room = false }, params) {
   const box = levelShell(title, sub, room ? fromRoom : {});
@@ -389,6 +386,12 @@ async function playSet({ title, sub, room = false }, params) {
   new PuzzlePlayer(box, { kid: true,
     finishView: (r) => levelClear(r, room ? { back: "Back to puzzles" } : {}),
     onSetDone: () => back() }).start(set);
+}
+function playList(title, sub, set) {
+  const box = levelShell(title, sub, fromRoom);
+  new PuzzlePlayer(box, { kid: true,
+    finishView: (r) => levelClear(r, { title: "Training done!", back: "Back to puzzles" }),
+    onSetDone: () => puzzleRoom() }).start(set);
 }
 export async function puzzleRoom() {
   const [hm, mine] = await Promise.all([get("/kid/home"), get("/puzzles/mine").catch(() => null)]);
@@ -417,24 +420,17 @@ export async function puzzleRoom() {
       ? "Today's step is done. Extra practice makes the patterns stick."
       : `Finish ${hm.march.puzzle_day_min} and your pawn steps forward.`)));
 
-  const themes = (mine.themes || []).filter(t => THEME_LABELS[t.theme]);
-  if (themes.length) {
-    main.append(el("h2", { class: "q-h" }, "Practice a pattern"));
-    const rooms = el("div", { class: "q-rooms" });
-    for (const t of themes) {
-      const label = THEME_LABELS[t.theme];
-      const p = Math.round(100 * t.mastered / t.count);
-      const b = el("button", { class: "q-room" },
-        el("span", { class: "q-room-icon", "aria-hidden": "true" }, THEME_ICON[t.theme] || "♟"),
-        el("span", { class: "q-room-text" }, el("b", {}, label),
-          el("small", {}, `${plural(t.count, "puzzle")} from your games`),
-          el("span", { class: "q-room-bar", "aria-hidden": "true" }, el("i", { style: `width:${p}%` })),
-          el("small", { class: "q-room-count" }, `${t.mastered} of ${t.count} mastered${t.mastered === t.count ? " ✓" : ""}`)));
-      b.addEventListener("click", () => playSet({ title: label, sub: "From your own games", room: true }, { theme: t.theme }));
-      rooms.append(b);
-    }
-    main.append(rooms);
-  }
+  // Strategy training: pick tricks (forks, pins, discovered attacks...) and
+  // train on them, his own recent mistakes first, then Academy puzzles.
+  const trainer = el("section", { class: "q-train", "aria-labelledby": "q-train-h" },
+    el("h2", { class: "q-h", id: "q-train-h" }, "Train a strategy"),
+    el("p", { class: "q-sub" }, "Pick the tricks you want to get better at."));
+  main.append(trainer);
+  strategyTrainer(trainer, {
+    kid: true,
+    onTrain: (set, title) => playList(title, "Strategy training", set),
+    onPlayOne: (p, title) => playList(title, p.label ? `${p.label} · ${fmtDate(p.played_at)}` : fmtDate(p.played_at), [p]),
+  });
   if (mine.games?.length) {
     main.append(el("h2", { class: "q-h" }, "Replay a game"),
       el("p", { class: "q-sub" }, "Go back to the moments that mattered, in the order they happened."));

@@ -16,6 +16,7 @@ import json
 import chess
 
 from .. import db, util
+from . import strategies
 
 MIN_DROP = 20           # win-prob points thrown away to qualify
 UNIQUE_GAP_CP = 150     # best-vs-second gap for a single-solution puzzle
@@ -49,11 +50,12 @@ def generate_for_game(game_id: int) -> int:
         if not solution:
             continue
         difficulty = _difficulty(drop, themes)
+        tags = strategies.classify(m["fen_before"], solution)
         explanation = _explain(m, source, themes)
         to_insert.append(
             (source, game_id, m["ply"], m["fen_before"], json.dumps(solution),
              json.dumps(themes), m["phase"], difficulty, explanation,
-             util.now_iso(), util.now_iso()))
+             util.now_iso(), util.now_iso(), json.dumps(tags)))
     if to_insert:
         # one write transaction per game, not per puzzle — the analysis
         # worker calls this constantly and must not hog the write lock
@@ -62,8 +64,8 @@ def generate_for_game(game_id: int) -> int:
                 cur = conn.execute(
                     """INSERT OR IGNORE INTO puzzles
                        (source, game_id, ply, fen, solution, themes, phase, difficulty,
-                        explanation, created_at, due_at)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?)""", row)
+                        explanation, created_at, due_at, strategies)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""", row)
                 created += cur.rowcount
     return created
 

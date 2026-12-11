@@ -105,14 +105,14 @@ export class PuzzlePlayer {
     this.turnPill.innerHTML =
       `<span class="turn-dot ${white ? "tw" : "tb"}"></span>${white ? "White" : "Black"} to move`;
     const theme = (p.themes || []).map(t => THEME_LABELS[t]).find(Boolean);
-    this.themeChip.textContent = theme || (p.source === "rival_prep" ? "Rival prep" : "Find the best move");
+    this.themeChip.textContent = p.label || theme || (p.source === "rival_prep" ? "Rival prep" : "Find the best move");
     this.themeChip.style.display = "";
     const diff = Math.max(1, Math.min(5, p.difficulty || 3));
     this.stars.textContent = "★".repeat(diff) + "☆".repeat(5 - diff);
     this.src.textContent = p.opponent
       ? `${p.source === "missed_tactic" ? "A chance you missed" : "From your game"} vs ${p.opponent}${p.played_at ? ` · ${fmtDate(p.played_at)}` : ""}`
-      : "";
-    this.src.hidden = !p.opponent;
+      : p.source === "academy" ? `Academy puzzle · ${p.lesson_title}` : "";
+    this.src.hidden = !this.src.textContent;
     this._say(p.rival ? `Prep vs ${p.rival} — your move.` : "Your move.", "");
   }
 

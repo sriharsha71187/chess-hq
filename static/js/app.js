@@ -3,6 +3,7 @@ import { get, post, del, el, toast, fmtDate } from "./api.js";
 import { lineChart, barChart, sparkline } from "./charts.js";
 import { renderMarkdown } from "./markdown.js";
 import { PuzzlePlayer } from "./puzzles.js";
+import { strategyTrainer } from "./training.js";
 
 const main = document.getElementById("view");
 const tabs = document.querySelectorAll("nav.side a[data-tab]");
@@ -952,7 +953,24 @@ async function puzzles() {
     el("div", { class: "grid cols-4", style: "margin-bottom:14px" },
       tile("Queue", stats.total_puzzles), tile("Streak", `${stats.streak_days}🔥`),
       tile("Solved today", stats.solved_today), tile("Accuracy", stats.accuracy_pct != null ? `${stats.accuracy_pct}%` : "—")),
+    el("div", { class: "card tr-card", id: "trainer" },
+      el("h2", { style: "margin:0 0 4px;font-size:17px" }, "Strategy training"),
+      el("p", { class: "mut", style: "margin:0 0 12px" },
+        "Pick strategies to train. Sets start with his own recent mistakes that used the idea, then fill with Academy puzzles.")),
+    el("div", { class: "row", style: "margin:4px 0 8px" },
+      el("h2", { id: "playerTitle", style: "margin:0;font-size:17px" }, "Today's set"), el("div", { class: "spacer" }),
+      el("button", { class: "ghost", id: "backDaily", style: "display:none", onclick: () => navigate("puzzles") }, "Back to today's set")),
     el("div", { class: "card", id: "player" }));
+  const play = (set, title) => {
+    document.getElementById("playerTitle").textContent = title;
+    document.getElementById("backDaily").style.display = "";
+    new PuzzlePlayer(document.getElementById("player"), { onSetDone: () => navigate("puzzles") }).start(set);
+    document.getElementById("player").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  strategyTrainer(document.getElementById("trainer"), {
+    onTrain: (set, title) => play(set, `Training: ${title}`),
+    onPlayOne: (p, title) => play([p], `${p.label || "Mistake"} ${title}`),
+  });
   const player = new PuzzlePlayer(document.getElementById("player"));
   player.start(await get("/puzzles/daily"));
 }

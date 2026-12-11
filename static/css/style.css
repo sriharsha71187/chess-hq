@@ -398,3 +398,25 @@ body.kid main { max-width: 860px; margin: 0 auto; padding: 20px 18px 90px; }
   .kp-val { font-size: 22px; }
   .kp-mission-card { flex-wrap: wrap; }
 }
+
+/* Strategy training picker (js/training.js), parent view */
+.tr-chips { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.tr-chip { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 10px; position: relative;
+  background: var(--surface, transparent); color: inherit; border: 1px solid var(--baseline); border-radius: 10px; font-weight: 400; }
+.tr-chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.tr-chip-icon { font-size: 20px; width: 28px; text-align: center; flex: none; }
+.tr-chip-text { display: flex; flex-direction: column; min-width: 0; }
+.tr-chip-text b { font-size: 14px; }
+.tr-chip-text small { font-size: 12px; color: var(--ink-2); }
+.tr-check { margin-left: auto; color: transparent; font-weight: 700; }
+.tr-chip[aria-pressed="true"] .tr-check { color: var(--accent); }
+.tr-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0 4px; }
+.tr-summary { margin: 0; flex: 1 1 100%; font-size: 14px; color: var(--ink-2); }
+.tr-start:disabled { opacity: .5; cursor: default; }
+.tr-only { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.tr-recent-h { font-size: 14px; margin: 14px 0 6px; }
+.tr-recent-h:empty { display: none; }
+.tr-recent { display: grid; gap: 6px; }
+.tr-moment { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--baseline); border-radius: 8px; }
+.tr-moment-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tr-moment-text small { font-size: 12px; color: var(--ink-2); }

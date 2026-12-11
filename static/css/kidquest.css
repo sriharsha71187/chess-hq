@@ -488,3 +488,29 @@ body.ui-quest .q-today { width: 100%; }
 .q-game .q-mission-icon { font: 1.8rem/1 "Apple Symbols", "Segoe UI Symbol", serif; }
 .q-game { background: var(--paper-2); }
 body.ui-quest .pz-src { font: 700 0.95rem/1.3 var(--font-body); color: var(--ink-2); }
+
+/* ---------- Strategy training (js/training.js) ---------- */
+.tr-chips { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+body.ui-quest .tr-chip {
+  position: relative; display: flex; align-items: center; gap: 10px; text-align: left;
+  min-height: 72px; padding: 10px 40px 10px 12px; border-radius: 20px; background: #fffdf8;
+}
+body.ui-quest .tr-chip[aria-pressed="true"] { background: var(--gold); }
+.tr-chip-icon { font-size: 1.7rem; width: 48px; height: 48px; flex: none; display: grid; place-items: center;
+  background: var(--royal-light); border: 2px solid var(--ink); border-radius: 14px; }
+.tr-chip-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.tr-chip-text b { font: 400 1.15rem var(--font-display); }
+.tr-chip-text small { font: 400 0.88rem/1.25 var(--font-body); color: var(--ink-2); letter-spacing: 0; }
+.tr-check { position: absolute; right: 10px; top: 50%; translate: 0 -50%; width: 26px; height: 26px; display: grid; place-items: center;
+  border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; color: transparent; font: 700 0.95rem/1 var(--font-body); }
+.tr-chip[aria-pressed="true"] .tr-check { background: var(--ink); color: var(--gold); }
+.tr-go { margin: 16px 0 4px; }
+.tr-summary { margin: 0 4px 10px; font-weight: 700; color: var(--ink-2); min-height: 1.4em; }
+body.ui-quest .tr-start { width: 100%; }
+body.ui-quest .tr-start:disabled { opacity: 0.45; box-shadow: none; transform: none; }
+.tr-recent { display: grid; gap: 10px; }
+.tr-moment { display: flex; align-items: center; gap: 12px; background: var(--paper-2); border: 2.5px solid var(--ink);
+  border-radius: 18px; padding: 10px 12px 10px 16px; }
+.tr-moment-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tr-moment-text b { font: 400 1.15rem var(--font-display); }
+.tr-moment-text small { color: var(--ink-2); font-size: 0.92rem; }
