@@ -11,7 +11,7 @@
 // API calls and players as the classic page, which stays one tap away.
 import { get, post, el, fmtDate } from "./api.js";
 import { openLesson, trackView } from "./academy.js";
-import { PuzzlePlayer } from "./puzzles.js";
+import { PuzzlePlayer, THEME_LABELS } from "./puzzles.js";
 import { sparkline } from "./charts.js";
 
 const LOOK_KEY = "chq.look";
@@ -73,10 +73,15 @@ function makePlan(home, learn, prog, daily) {
       mission: mission ? { emoji: mission.emoji, title: mission.title } : null } : null,
   };
 }
-function tasks(plan, m) {
+function tasks(plan, m, mine) {
   const out = [];
-  if (plan.puzzles) out.push({ id: "puzzles", n: "Puzzles", sub: `Finish ${m.puzzle_day_min} or more`,
-    done: m.today.puzzles, say: "Let's march! Finish your puzzles and I step forward.", go: playPuzzles });
+  // Puzzles from his own games are always on the list once he has any, even
+  // if the day's plan was made before the first games were analysed. When
+  // today's step is done the row stays open: it leads to the Puzzles room.
+  if (plan.puzzles || mine?.total > 0) out.push({ id: "puzzles", n: "Puzzles",
+    sub: m.today.puzzles ? "Stepped! Tap to play more from your games" : `Finish ${m.puzzle_day_min} or more from your games`,
+    done: m.today.puzzles, more: () => puzzleRoom(),
+    say: "Let's march! Finish your puzzles and I step forward.", go: playPuzzles });
   if (plan.detective || m.today.reviews) out.push({ id: "detective", n: "Game detective", sub: "Find where your game turned",
     done: m.today.reviews > 0, say: "Detective time! Let's find where your game turned.", go: playDetective });
   if (plan.lesson) out.push({ id: "lesson", n: plan.lesson.mission ? `Mission: ${plan.lesson.mission.title}` : "Lesson",
@@ -148,6 +153,7 @@ function marchBoard(m) {
 const ICON = {
   march: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M10 9h4M9.5 11h5l1 7h-7z"/><path d="M7 21h10"/></svg>`,
   academy: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>`,
+  puzzles: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h9l-1-3c2-2 2.5-5 1-8-1.5-3-5-4.5-8-3l-3 3 1 2 2-1 1 1-3 4z"/><path d="M6 20h12"/></svg>`,
   army: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 21h8M9 18h6"/></svg>`,
 };
 function setDock(active) {
@@ -160,7 +166,8 @@ function setDock(active) {
       btn.innerHTML = `${icon}<span>${label}</span>`;
       return btn;
     };
-    dock.append(b("march", ICON.march, "March", () => home()), b("academy", ICON.academy, "Academy", () => academy()),
+    dock.append(b("march", ICON.march, "March", () => home()), b("puzzles", ICON.puzzles, "Puzzles", () => puzzleRoom()),
+      b("academy", ICON.academy, "Academy", () => academy()),
       b("army", ICON.army, "My army", () => armyScreen()));
     document.body.append(dock);
   }
@@ -203,8 +210,9 @@ function sheet(title, body, from) {
 // ---------------------------------------------------------------- the march (home)
 export async function home() {
   if (!on()) return classic();
-  const [hm, learn, prog] = await Promise.all([
-    get("/kid/home"), get("/learn"), get("/kid/progress").catch(() => null)]);
+  const [hm, learn, prog, mine] = await Promise.all([
+    get("/kid/home"), get("/learn"), get("/kid/progress").catch(() => null),
+    get("/puzzles/mine").catch(() => null)]);
   const m = hm.march;
   const d = loadDay();
   if (!d.plan) {
@@ -212,7 +220,7 @@ export async function home() {
     d.plan = makePlan(hm, learn, prog, daily);
     saveDay(d);
   }
-  const ts = tasks(d.plan, m);
+  const ts = tasks(d.plan, m, mine);
   const next = ts.find(t => !t.done);
   let seen = null;
   try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); } catch (e) { seen = null; }
@@ -241,10 +249,12 @@ export async function home() {
         el("span", { class: "q-move-n", "aria-hidden": "true" }, t.done ? "✓" : String(i + 1)),
         el("span", { class: "q-move-text" }, el("b", {}, t.n), el("small", {}, t.sub)),
         el("span", { class: "q-move-step" }, t.done ? "Stepped" : "+1 step"));
-      if (!t.done) {
+      const act = t.done ? t.more : t.go;
+      if (act) {
+        if (t.done) row.classList.add("more");
         row.tabIndex = 0; row.setAttribute("role", "button");
-        row.addEventListener("click", () => t.go());
-        row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t.go(); } });
+        row.addEventListener("click", () => act());
+        row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
       }
       return row;
     }));
@@ -321,10 +331,10 @@ function promotionCard(m, after) {
 }
 
 // ---------------------------------------------------------------- levels
-function levelShell(title, sub) {
+function levelShell(title, sub, { back: to = home, backLabel = "Back to the march" } = {}) {
   screen("level");
-  const back = el("button", { class: "q-x", "aria-label": "Back to the march" }, "✕");
-  back.addEventListener("click", () => home());
+  const back = el("button", { class: "q-x", "aria-label": backLabel }, "✕");
+  back.addEventListener("click", () => to());
   const box = el("div", { class: "q-level-card" });
   main.append(el("div", { class: "q-level-top" }, back,
     el("div", { class: "q-level-title" }, el("b", {}, title), sub ? el("small", {}, sub) : null)), box);
@@ -334,9 +344,9 @@ const CLEAR_PRAISE = ["Your training is paying off!", "That's how tournament pla
   "You kept looking until you found it!", "Brain muscles: stronger!"];
 // Stars are for habits, not talent: one for finishing, one for solving every
 // position himself (no "Show me"), one for getting most on the first try.
-function levelClear(r, { title = "Level clear!", line = null } = {}) {
+function levelClear(r, { title = "Level clear!", line = null, back = "Back to my march" } = {}) {
   const stars = r.total ? 1 + (r.solved === r.total ? 1 : 0) + (r.firstTry * 2 >= r.total ? 1 : 0) : 3;
-  const btn = el("button", { class: "go big" }, "Back to my march ▶");
+  const btn = el("button", { class: "go big" }, `${back} ▶`);
   btn.addEventListener("click", r.done);
   const face = el("div", { class: "lc-buddy", "aria-hidden": "true" });
   face.innerHTML = buddySvg("cheer");
@@ -350,9 +360,98 @@ function levelClear(r, { title = "Level clear!", line = null } = {}) {
     btn);
 }
 async function playPuzzles() {
-  const box = levelShell("Puzzles", "From your own games");
   const daily = await get("/puzzles/daily");
+  // nothing due and nothing new today: keep practising the moments from his
+  // games he's still learning, instead of an empty screen
+  if (!daily.length) return playSet({ title: "Puzzles", sub: "More from your own games" }, { limit: 5 });
+  const box = levelShell("Puzzles", "From your own games");
   new PuzzlePlayer(box, { kid: true, finishView: (r) => levelClear(r), onSetDone: () => home() }).start(daily);
+}
+
+// ---------------------------------------------------------------- Puzzles room
+// Every puzzle here is a moment from one of his own games. He can practise one
+// mistake pattern, or replay the mistakes from one game. Attempts go through
+// the same API as the daily set, so they count for the march and for review.
+const THEME_ICON = {
+  missed_mate: "🎯", missed_capture: "💰", missed_fork: "🍴", missed_check_tactic: "⚡",
+  moved_en_prise: "🛡️", left_piece_hanging: "👀", allowed_fork: "🔱", got_mated: "🏰", back_rank: "🧱",
+};
+const fromRoom = { back: () => puzzleRoom(), backLabel: "Back to puzzles" };
+async function playSet({ title, sub, room = false }, params) {
+  const box = levelShell(title, sub, room ? fromRoom : {});
+  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null)).toString();
+  const set = await get(`/puzzles/practice${q ? `?${q}` : ""}`);
+  if (!set.length) {
+    box.append(el("div", { class: "empty" }, "No puzzles here yet. Play some games and they'll show up!"));
+    return;
+  }
+  const back = room ? puzzleRoom : home;
+  new PuzzlePlayer(box, { kid: true,
+    finishView: (r) => levelClear(r, room ? { back: "Back to puzzles" } : {}),
+    onSetDone: () => back() }).start(set);
+}
+export async function puzzleRoom() {
+  const [hm, mine] = await Promise.all([get("/kid/home"), get("/puzzles/mine").catch(() => null)]);
+  screen("puzzles", "puzzles");
+  const total = mine?.total || 0;
+  const pct = total ? Math.round(100 * mine.mastered / total) : 0;
+  main.append(el("section", { class: "q-head" },
+    el("h1", {}, "Puzzles"),
+    el("p", {}, "Every puzzle here is a moment from ", el("b", {}, "your own games"),
+      ". Solve it now, and next time you'll spot it in a real game."),
+    total ? el("div", { class: "q-ready" },
+      el("div", { class: "q-ready-top" }, el("span", {}, "Puzzles mastered"), el("b", {}, `${mine.mastered} of ${total}`)),
+      el("div", { class: "q-ready-bar", role: "progressbar", "aria-label": "Puzzles mastered",
+        "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) },
+        el("i", { style: `width:${Math.max(2, pct)}%` }))) : null));
+  if (!total) {
+    main.append(el("div", { class: "empty" }, "Play some games! Your puzzles are made from the moments in them."));
+    return;
+  }
+  const done = hm.march.today.puzzles;
+  const today = el("button", { class: "go big q-today" },
+    done ? "Play more from my games ▶" : `Today's puzzles ▶`);
+  today.addEventListener("click", () => playPuzzles());
+  main.append(el("div", { class: "q-today-wrap" }, today,
+    el("p", { class: "q-sub" }, done
+      ? "Today's step is done. Extra practice makes the patterns stick."
+      : `Finish ${hm.march.puzzle_day_min} and your pawn steps forward.`)));
+
+  const themes = (mine.themes || []).filter(t => THEME_LABELS[t.theme]);
+  if (themes.length) {
+    main.append(el("h2", { class: "q-h" }, "Practice a pattern"));
+    const rooms = el("div", { class: "q-rooms" });
+    for (const t of themes) {
+      const label = THEME_LABELS[t.theme];
+      const p = Math.round(100 * t.mastered / t.count);
+      const b = el("button", { class: "q-room" },
+        el("span", { class: "q-room-icon", "aria-hidden": "true" }, THEME_ICON[t.theme] || "♟"),
+        el("span", { class: "q-room-text" }, el("b", {}, label),
+          el("small", {}, `${plural(t.count, "puzzle")} from your games`),
+          el("span", { class: "q-room-bar", "aria-hidden": "true" }, el("i", { style: `width:${p}%` })),
+          el("small", { class: "q-room-count" }, `${t.mastered} of ${t.count} mastered${t.mastered === t.count ? " ✓" : ""}`)));
+      b.addEventListener("click", () => playSet({ title: label, sub: "From your own games", room: true }, { theme: t.theme }));
+      rooms.append(b);
+    }
+    main.append(rooms);
+  }
+  if (mine.games?.length) {
+    main.append(el("h2", { class: "q-h" }, "Replay a game"),
+      el("p", { class: "q-sub" }, "Go back to the moments that mattered, in the order they happened."));
+    const list = el("div", { class: "q-missions" });
+    for (const g of mine.games) {
+      const go = el("button", { class: "go" }, "Replay ▶");
+      go.addEventListener("click", () => playSet(
+        { title: `vs ${g.opponent || "opponent"}`, sub: fmtDate(g.played_at), room: true },
+        { game_id: g.game_id, limit: 20 }));
+      list.append(el("div", { class: "q-mission q-game" },
+        el("span", { class: "q-mission-icon", "aria-hidden": "true" }, "♟"),
+        el("span", { class: "q-mission-text" }, el("b", {}, `vs ${g.opponent || "opponent"}`),
+          el("small", {}, `${fmtDate(g.played_at)} · ${plural(g.count, "puzzle")}${g.mastered ? ` · ${g.mastered} mastered` : ""}`)),
+        go));
+    }
+    main.append(list);
+  }
 }
 let MOTIF_MAP = null;
 async function playDetective() {
@@ -470,7 +569,7 @@ export async function armyScreen() {
     const ms = el("div", { class: "q-missions" });
     for (const x of prog.missions) {
       const go = el("button", { class: "go" }, "Practice ▶");
-      go.addEventListener("click", () => (x.lesson ? playLesson(x.lesson.lesson_id, x.lesson.title) : playPuzzles()));
+      go.addEventListener("click", () => (x.lesson ? playLesson(x.lesson.lesson_id, x.lesson.title) : puzzleRoom()));
       ms.append(el("div", { class: "q-mission" },
         el("span", { class: "q-mission-icon", "aria-hidden": "true" }, x.emoji),
         el("span", { class: "q-mission-text" }, el("b", {}, x.title), el("small", {}, x.help)), go));

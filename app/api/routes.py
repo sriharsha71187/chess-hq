@@ -394,6 +394,18 @@ def daily_puzzles(rival: str | None = None, theme: str | None = None):
     return scheduler.daily_set(rival=rival, theme=theme)
 
 
+@router.get("/puzzles/mine")
+def my_puzzles():
+    """Puzzle room summary: his own-game puzzles by mistake pattern and by game."""
+    return scheduler.mine()
+
+
+@router.get("/puzzles/practice")
+def practice_puzzles(theme: str | None = None, game_id: int | None = None,
+                     limit: int | None = None):
+    return scheduler.practice_set(theme=theme, game_id=game_id, limit=limit)
+
+
 @router.post("/puzzles/{puzzle_id}/attempt")
 def puzzle_attempt(puzzle_id: int, body: dict = Body(...)):
     result = scheduler.record_attempt(

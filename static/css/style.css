@@ -240,6 +240,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   background: color-mix(in oklab, var(--accent) 14%, transparent);
   color: var(--accent); font-size: 13px; font-weight: 600; width: fit-content; }
 .pz-stars { color: var(--series-4); font-size: 14px; letter-spacing: 2px; }
+.pz-src { font-size: 13px; color: var(--ink-2); }
+.pz-src[hidden] { display: none; }
 .pz-status { font-size: 16px; font-weight: 600; min-height: 48px; }
 .pz-status.ok { color: var(--good-text); }
 .pz-status.bad { color: var(--critical); }

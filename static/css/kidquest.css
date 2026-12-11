@@ -221,6 +221,9 @@ body.ui-quest .q-say button { width: 100%; }
 .q-move.done .q-move-n { background: var(--gold); }
 .q-move.done .q-move-text b { color: var(--ink-2); }
 .q-move.done .q-move-step { background: transparent; border-color: var(--baseline); color: var(--ink-2); }
+/* a done Puzzles move stays open: it leads to the Puzzles room for more practice */
+.q-move.done.more { cursor: pointer; }
+.q-move.done.more:active { transform: translateY(3px); }
 body.ui-quest .q-note-btn {
   font: 700 0.98rem var(--font-body); letter-spacing: 0; padding: 8px 14px; min-height: 48px;
   box-shadow: 0 3px 0 var(--ink); background: #fffdf8; text-align: left;
@@ -257,7 +260,7 @@ body.ui-quest .q-promo button { width: 100%; }
   border-radius: 24px; box-shadow: 0 5px 0 var(--ink), 0 18px 40px rgb(35 32 26 / 0.22);
 }
 body.ui-quest .q-dock button {
-  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 96px; padding: 6px 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 80px; padding: 6px 14px;
   background: transparent; border: none; box-shadow: none; border-radius: 18px; color: var(--ink-2); font-size: 0.95rem;
 }
 .q-dock svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -477,3 +480,11 @@ body.ui-quest .q-classic:active, body.ui-quest .q-classic:hover { transform: non
   .lc-ribbon span, .lc-star.on, .q-say, .q-sheet, .q-sheet-wrap, main.q-enter, .mb-pip .buddy, .buddy .b-eyes,
   .lc-buddy .buddy, .q-promo, .q-promo-wrap, .q-promo-piece, body.ui-quest .pz-dots .dot.current::after { animation: none !important; }
 }
+
+/* ---------- Puzzles room ---------- */
+.q-today-wrap { margin: 18px 0 4px; }
+body.ui-quest .q-today { width: 100%; }
+.q-today-wrap .q-sub { margin: 10px 4px 0; text-align: center; }
+.q-game .q-mission-icon { font: 1.8rem/1 "Apple Symbols", "Segoe UI Symbol", serif; }
+.q-game { background: var(--paper-2); }
+body.ui-quest .pz-src { font: 700 0.95rem/1.3 var(--font-body); color: var(--ink-2); }

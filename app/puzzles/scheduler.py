@@ -90,7 +90,7 @@ def daily_set(target: int | None = None, rival: str | None = None,
             base = db.rows(
                 "SELECT * FROM puzzles WHERE retired=0 AND rival=? ORDER BY due_at LIMIT ?",
                 (rival, target))
-        return [_public(p) for p in base]
+        return _with_games([_public(p) for p in base])
 
     due = db.rows(
         """SELECT * FROM puzzles WHERE retired=0 AND rival IS NULL
@@ -115,7 +115,73 @@ def daily_set(target: int | None = None, rival: str | None = None,
                 chosen.append(p)
             if len(chosen) >= target:
                 break
-    return [_public(p) for p in chosen]
+    return _with_games([_public(p) for p in chosen])
+
+
+def _with_games(puzzles: list[dict]) -> list[dict]:
+    """Tag each own-game puzzle with the game it came from (opponent, date,
+    result), so the player can say "from your game vs coolkid42"."""
+    ids = sorted({p["game_id"] for p in puzzles if p.get("game_id")})
+    games = {}
+    if ids:
+        ph = ",".join("?" * len(ids))
+        games = {g["id"]: g for g in db.rows(
+            f"SELECT id, opponent_name, played_at, result FROM games WHERE id IN ({ph})", ids)}
+    for p in puzzles:
+        g = games.get(p.get("game_id"))
+        p["opponent"] = g["opponent_name"] if g else None
+        p["played_at"] = g["played_at"] if g else None
+        p["game_result"] = g["result"] if g else None
+    return puzzles
+
+
+# Puzzle room: everything built from his own games (never rival prep), so the
+# kid page can offer practice by mistake pattern or by game, any time. These
+# sets go through the same /puzzles/{id}/attempt call, so spaced repetition
+# and the march count them exactly like the daily set.
+OWN = "rival IS NULL AND source != 'rival_prep'"
+
+
+def mine(recent_games: int = 8) -> dict:
+    rows = db.rows(f"SELECT themes, retired FROM puzzles WHERE {OWN}")
+    themes: dict[str, dict] = {}
+    for r in rows:
+        for t in json.loads(r["themes"] or "[]"):
+            th = themes.setdefault(t, {"theme": t, "count": 0, "mastered": 0})
+            th["count"] += 1
+            th["mastered"] += 1 if r["retired"] else 0
+    games = db.rows(
+        f"""SELECT g.id AS game_id, g.opponent_name AS opponent, g.played_at,
+                   g.result, COUNT(p.id) AS count, SUM(p.retired) AS mastered
+            FROM puzzles p JOIN games g ON g.id = p.game_id
+            WHERE p.rival IS NULL AND p.source != 'rival_prep'
+            GROUP BY g.id ORDER BY g.played_at DESC LIMIT ?""", (recent_games,))
+    return {
+        "total": len(rows),
+        "mastered": sum(1 for r in rows if r["retired"]),
+        "themes": sorted(themes.values(), key=lambda t: (-t["count"], t["theme"])),
+        "games": [{**g, "mastered": g["mastered"] or 0} for g in games],
+    }
+
+
+def practice_set(theme: str | None = None, game_id: int | None = None,
+                 limit: int | None = None) -> list[dict]:
+    """Extra practice from his own games: one mistake pattern, or one game's
+    puzzles in move order. Puzzles still being learned come before mastered
+    ones, and the ones he has missed most come first."""
+    limit = max(1, min(20, limit or config.get("puzzle_daily_target") or 5))
+    if game_id is not None:
+        rows = db.rows(f"SELECT * FROM puzzles WHERE {OWN} AND game_id=? ORDER BY ply LIMIT ?",
+                       (game_id, limit))
+    elif theme:
+        rows = db.rows(
+            f"""SELECT * FROM puzzles WHERE {OWN} AND themes LIKE ?
+                ORDER BY retired, lapses DESC, due_at LIMIT ?""", (f'%"{theme}"%', limit))
+    else:
+        rows = db.rows(
+            f"""SELECT * FROM puzzles WHERE {OWN}
+                ORDER BY retired, lapses DESC, due_at LIMIT ?""", (limit,))
+    return _with_games([_public(p) for p in rows])
 
 
 def _public(p: dict) -> dict:

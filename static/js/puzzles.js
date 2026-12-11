@@ -1,10 +1,10 @@
 // Puzzle player v2 — fluid flow: animated board, drag or click to move,
 // progress dots, streak-style feedback, celebration bursts, auto-advance.
 // Solution lines are [player, opponent, player, ...] UCI moves.
-import { el, post, toast } from "./api.js";
+import { el, post, toast, fmtDate } from "./api.js";
 import { Board } from "./board.js";
 
-const THEME_LABELS = {
+export const THEME_LABELS = {
   missed_mate: "Find the mate", missed_capture: "Win material",
   missed_fork: "Fork!", missed_check_tactic: "A check wins",
   moved_en_prise: "Piece safety", left_piece_hanging: "Spot the hanging piece",
@@ -57,6 +57,8 @@ export class PuzzlePlayer {
     this.themeChip = el("div", { class: "pz-chip" });
     this.stars = el("div", { class: "pz-stars" });
     this.status = el("div", { class: "pz-status" });
+    // where this position came from: "From your game vs coolkid42 · Nov 1"
+    this.src = el("div", { class: "pz-src" });
     this.hintBtn = el("button", { class: "ghost", onclick: () => this._hint() }, "💡 Hint");
     this.skipBtn = el("button", { class: "ghost", onclick: () => this._reveal() }, "Show me");
 
@@ -66,6 +68,7 @@ export class PuzzlePlayer {
         this.dots,
         this.turnPill,
         el("div", { class: "row", style: "gap:8px" }, this.themeChip, this.stars),
+        this.src,
         this.status,
         el("div", { class: "spacer" }),
         el("div", { class: "row" }, this.hintBtn, this.skipBtn),
@@ -106,6 +109,10 @@ export class PuzzlePlayer {
     this.themeChip.style.display = "";
     const diff = Math.max(1, Math.min(5, p.difficulty || 3));
     this.stars.textContent = "★".repeat(diff) + "☆".repeat(5 - diff);
+    this.src.textContent = p.opponent
+      ? `${p.source === "missed_tactic" ? "A chance you missed" : "From your game"} vs ${p.opponent}${p.played_at ? ` · ${fmtDate(p.played_at)}` : ""}`
+      : "";
+    this.src.hidden = !p.opponent;
     this._say(p.rival ? `Prep vs ${p.rival} — your move.` : "Your move.", "");
   }
 
