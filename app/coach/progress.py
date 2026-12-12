@@ -374,7 +374,8 @@ def _activity_metrics(now: datetime) -> list[dict]:
             series.append({"month": mo, "value": v, "n": n})
     cur, n = acc([a for a in attempts if a["d"] >= cut1])
     prev, _ = acc([a for a in attempts if cut2 <= a["d"] < cut1])
-    mastered = db.scalar("SELECT COUNT(*) FROM puzzles WHERE interval_days >= 21") or 0
+    mastered = db.scalar("SELECT COUNT(*) FROM puzzles WHERE interval_days >= 21 "
+                         "AND verify_status IN ('ok','trimmed')") or 0
     m = _pack("puzzle_accuracy", "habits", "Puzzle first-try accuracy", "%", "up",
               f"Puzzles solved cleanly on the first try. {mastered} puzzles mastered "
               "(reviewed out to 3+ weeks).", cur, prev, n, series, None, False, ACTIVITY_DAYS)

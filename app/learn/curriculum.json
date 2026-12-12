@@ -125,9 +125,7 @@
      {
       "fen": "6k1/p4ppp/1qn5/8/3N4/8/P4PPP/3Q2K1 b - - 0 1",
       "solution": [
-       "c6d4",
-       "d1d4",
-       "b6d4"
+       "c6d4"
       ],
       "goal": "material",
       "hint": "Count the attackers on White's d4 knight. Two beats one!",
@@ -229,16 +227,14 @@
      {
       "fen": "6k1/p4ppp/8/1pp5/8/1B6/P1P2PPP/6K1 b - - 0 1",
       "solution": [
-       "c5c4",
-       "b3a4",
-       "b5a4"
+       "c5c4"
       ],
       "goal": "material",
       "hint": "White's bishop is low on escape squares. Can a pawn slam the door?",
       "explain": "After c4, the bishop is trapped! Its own pawns block c2 and a2, and if it runs to a4 your b5 pawn eats it. A piece that can't escape an attack is already lost \u2014 you just have to see it."
      },
      {
-      "fen": "6k1/5ppp/8/r7/8/8/3Q1PPP/6K1 w - - 0 1",
+      "fen": "6k1/5pp1/7p/r7/8/8/3Q1PPP/6K1 w - - 0 1",
       "solution": [
        "d2a5"
       ],
@@ -299,7 +295,7 @@
       "explain": "The queen guards both the rook on f1 and the knight on d4 \u2014 too many jobs! Rxf1 forces her to recapture, and then Qxd4 takes the knight she abandoned. One defender can't hold two loose pieces."
      },
      {
-      "fen": "6k1/1p3ppp/8/n7/8/8/3Q1PPP/6K1 w - - 0 1",
+      "fen": "6k1/1p3pp1/7p/n7/8/8/3Q1PPP/6K1 w - - 0 1",
       "solution": [
        "d2a5"
       ],
@@ -351,12 +347,14 @@
       "fen": "8/3k4/R7/1R6/8/8/8/6K1 w - - 0 1",
       "solution": [
        "b5b7",
-       "d7d8",
-       "a6a8"
+       "d7c8",
+       "a6a7",
+       "c8d8",
+       "a7a8"
       ],
       "goal": "mate",
-      "hint": "Two more rungs of the ladder: check on the 7th, then finish on the 8th.",
-      "explain": "Rb7+ fences the 7th rank and drives the king to the back row. Then Ra8# delivers mate \u2014 the rook on b7 is the fence that makes it checkmate."
+      "hint": "Climb the ladder: check on the 7th, then bring the other rook up beside it.",
+      "explain": "Rb7+ fences the 7th rank. When the king hides on c8, Raa7 doubles the fence (and threatens mate), the king shuffles to d8, and Ra8# finishes \u2014 one rook checks, the other is the fence."
      },
      {
       "fen": "4k3/6R1/8/8/8/8/8/6KR w - - 0 1",
@@ -581,11 +579,9 @@
      {
       "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/1Q6/PPPP1PPP/RNB1K1NR b KQkq - 3 5",
       "solution": [
-       "c6d4",
-       "b3b7",
-       "d4c2"
+       "c6d4"
       ],
-      "goal": "material",
+      "goal": "best",
       "hint": "White's queen keeps wandering. Attack her \u2014 and eye the juicy c2 square.",
       "explain": "Nd4! attacks the queen and threatens a royal fork on c2. If the greedy queen grabs b7, Nxc2+ forks king and rook \u2014 the queen hunt turns into a whole rook. Early queen raids get punished!"
      }
@@ -709,9 +705,9 @@
       "explain": "Qg8+!! The rook MUST capture (the king can't \u2014 your knight guards g8). Now g8 is plugged by Black's own rook, and Nf7# jumps in: smothered mate. The most famous queen sacrifice in chess."
      },
      {
-      "fen": "8/8/5K1k/8/8/8/6Q1/8 w - - 0 1",
+      "fen": "8/Q7/5K1k/8/8/8/8/8 w - - 0 1",
       "solution": [
-       "g2g7",
+       "a7g7",
        "h6h5",
        "g7g5"
       ],
@@ -808,15 +804,15 @@
       "explain": "d5 forks knight and bishop (the bishop can't take \u2014 d5 is protected). Whatever moves, the pawn eats the other."
      },
      {
-      "fen": "r3k3/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1",
+      "fen": "r3k3/5ppp/8/8/8/8/5PPP/1Q4K1 w - - 0 1",
       "solution": [
-       "d1a4",
-       "e8d8",
-       "a4a8"
+       "b1e4",
+       "e8d7",
+       "e4a8"
       ],
       "goal": "material",
-      "hint": "A queen check along the diagonal also eyes the corner\u2026",
-      "explain": "Qa4+ checks the king and attacks the loose rook on a8. Check first, collect second \u2014 the queen fork recipe."
+      "hint": "A queen check on the e-file can also look down the long diagonal at the corner\u2026",
+      "explain": "Qe4+ checks the king up the e-file AND attacks the loose rook on a8 along the long diagonal. The king must move, and Qxa8 collects the rook. Check first, collect second \u2014 the queen fork recipe."
      }
     ]
    },
@@ -873,10 +869,10 @@
     ],
     "drills": [
      {
-      "fen": "8/6pp/q7/1k6/8/8/2B5/6K1 w - - 0 1",
+      "fen": "8/6pp/q7/1k6/8/8/2B2PPP/6K1 w - - 0 1",
       "solution": [
        "c2d3",
-       "b5b4",
+       "b5a5",
        "d3a6"
       ],
       "goal": "material",
@@ -887,12 +883,14 @@
       "fen": "8/6p1/8/q3k3/6P1/8/8/6KR w - - 0 1",
       "solution": [
        "h1h5",
-       "e5d4",
-       "h5a5"
+       "g7g5",
+       "h5g5",
+       "e5f4",
+       "g5a5"
       ],
       "goal": "material",
       "hint": "The fifth rank holds two royals. Your rook is protected when it lands\u2026",
-      "explain": "Rh5+ (guarded by the g4 pawn!) skewers king and queen along the rank. Even Qxh5 loses the queen to gxh5."
+      "explain": "Rh5+ (guarded by the g4 pawn!) skewers king and queen along the rank. Qxh5 loses the queen to gxh5, and blocking with ...g5 doesn't help: Rxg5+ checks again, the king steps off, and Rxa5 takes the queen."
      }
     ]
    },
@@ -954,18 +952,16 @@
     ],
     "drills": [
      {
-      "fen": "4r1k1/5ppp/5n2/6B1/8/8/8/4R1K1 w - - 0 1",
+      "fen": "4r1k1/5ppp/5n2/1B4B1/8/8/5PPP/5K2 w - - 0 1",
       "solution": [
-       "g5f6",
-       "g7f6",
-       "e1e8"
+       "g5f6"
       ],
       "goal": "material",
       "hint": "The e8-rook is defended\u2026 by exactly one piece. Deal with the guard.",
-      "explain": "Bxf6 removes the only defender of e8. After the recapture, Rxe8+ wins a whole rook."
+      "explain": "The e8-rook is attacked by your b5-bishop and guarded only by the f6-knight. Bxf6 removes the guard: if Black recaptures with gxf6, Bxe8 wins the rook; if not, you have won the knight for free."
      },
      {
-      "fen": "6k1/5ppp/5n2/4P3/8/3Q4/8/6K1 w - - 0 1",
+      "fen": "6k1/5pp1/5n1p/4P3/8/3Q4/8/6K1 w - - 0 1",
       "solution": [
        "e5f6"
       ],
@@ -1050,11 +1046,11 @@
      {
       "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
       "solution": [
-       "c6d4"
+       "g8f6"
       ],
       "goal": "best",
-      "hint": "The queen re-aimed at f7. Develop a piece that defends by counter-attacking!",
-      "explain": "Nd4! attacks the queen and covers the f3-square's route to f7. Defense with threats \u2014 the strongest kind."
+      "hint": "The queen re-aimed at f7. Which developing move blocks her path?",
+      "explain": "Nf6! develops a piece and stands between the queen and f7, so the attack is over. Careful: Nd4?? looks active, but it leaves f7 unguarded \u2014 Qxf7 is checkmate!"
      },
      {
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
@@ -1085,7 +1081,7 @@
     ],
     "drills": [
      {
-      "fen": "6k1/2p2ppp/3q4/8/3Q4/8/5PPP/4R1K1 w - - 0 1",
+      "fen": "6k1/2p2pp1/3q3p/8/3Q4/8/5PPP/4R1K1 w - - 0 1",
       "solution": [
        "d4d6"
       ],
@@ -1113,11 +1109,11 @@
      {
       "fen": "r3k3/2p2ppp/8/3N4/8/8/6PP/6K1 b - - 0 1",
       "solution": [
-       "c7c6"
+       "e8d7"
       ],
       "goal": "best",
-      "hint": "That knight dreams of c7 \u2014 a royal fork! One pawn move cancels the dream.",
-      "explain": "c6! kicks the knight away and the Nc7+ fork never happens. Spotting the threat one move early made defense easy."
+      "hint": "That knight dreams of c7 \u2014 a royal fork! Guard the square before it lands.",
+      "explain": "Kd7 (or Kd8) puts your king next to c7, so Nc7 would just lose the knight. Careful: c6?? looks like it chases the knight away, but it empties c7 \u2014 Nc7+ forks king and rook anyway!"
      },
      {
       "fen": "r1bqkb1r/ppp2ppp/2np1n2/4p1B1/2B1P3/3P1N2/PPP2PPP/RN1QK2R b KQkq - 1 5",
@@ -1423,13 +1419,11 @@
      {
       "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P1P1/5Q2/PPPP1P1P/RNB1K1NR b KQkq - 0 5",
       "solution": [
-       "c6d4",
-       "f3d1",
-       "d4c2"
+       "c6d4"
       ],
       "goal": "material",
       "hint": "White keeps attacking and forgets development. One knight hop attacks the queen AND threatens a royal fork.",
-      "explain": "Nd4! hits the queen and eyes c2. After the queen retreats, Nxc2+ forks king and rook \u2014 the punishment for playing with only one piece."
+      "explain": "Nd4! hits the queen and eyes c2. The queen has to run, and if she runs anywhere that stops guarding c2, Nxc2+ forks king and rook \u2014 the punishment for playing with only one piece."
      }
     ]
    },
@@ -1738,18 +1732,18 @@
       ],
       "goal": "best",
       "hint": "Don't check yet \u2014 Rh8+ lets the king slip out via c7! Improve your king first.",
-      "explain": "Kd6 takes the face-off (opposition). Now c7 and e7 are covered, the Black king can't escape, and Rh8 next move will be checkmate."
+      "explain": "Kd6 takes the face-off (opposition), so c7 and e7 are covered. If the king steps to c8, Rh8 is checkmate; if he walks the other way, keep shadowing him \u2014 the rook does the rest."
      },
      {
-      "fen": "k7/7R/1K6/8/8/8/8/8 w - - 0 1",
+      "fen": "k7/7R/2K5/8/8/8/8/8 w - - 0 1",
       "solution": [
-       "h7g7",
+       "c6b6",
        "a8b8",
-       "g7g8"
+       "h7h8"
       ],
       "goal": "mate",
-      "hint": "The king in the corner has nowhere to go... make a waiting move and let him walk into it.",
-      "explain": "Rg7! changes nothing \u2014 except now Black's only move is Kb8, stepping in front of your king, and Rg8# ends it. Waiting moves are endgame magic."
+      "hint": "The cornered king has one square left. Bring your king up before you strike.",
+      "explain": "Kb6! faces the enemy king. Black's only move is Kb8, stepping in front of your king \u2014 and Rh8# ends it. King first, then the rook strikes."
      }
     ]
    },
@@ -1912,15 +1906,15 @@
     ],
     "drills": [
      {
-      "fen": "7Q/8/8/8/8/k7/p7/6K1 b - - 0 1",
+      "fen": "Q7/8/8/8/4K3/8/1k5p/8 b - - 0 1",
       "solution": [
-       "a2a1q",
-       "g1g2",
-       "a1h8"
+       "h2h1q",
+       "e4e5",
+       "h1a8"
       ],
       "goal": "material",
-      "hint": "White queened first... but your promotion comes with check \u2014 and look at that long diagonal!",
-      "explain": "a1=Q+! forces the king to step aside, and Qxh8 skewers the brand-new queen off the a1\u2013h8 diagonal. The player who queens with check wins the race."
+      "hint": "White queened first... but your promotion comes with check \u2014 and look who is standing on that long diagonal!",
+      "explain": "h1=Q+! checks the king along the long diagonal. He has to step off it, and then Qxa8 takes the queen that was hiding behind him \u2014 a skewer. The player who queens with check wins the race."
      },
      {
       "fen": "8/1k4P1/8/8/8/8/p7/4K3 b - - 0 1",
@@ -2108,7 +2102,7 @@
       "explain": "Nd5! is a perfect outpost: the e4-pawn guards the knight, and Black has no c- or e-pawn to kick it. From d5 the knight attacks eight squares in Black's camp and can never be chased by a pawn."
      },
      {
-      "fen": "6k1/pp3ppp/2n5/4p3/8/8/PP3PPP/4R1K1 b - - 0 1",
+      "fen": "6k1/pp4pp/2n2p2/4p3/8/8/PP2BPPP/6K1 b - - 0 1",
       "solution": [
        "c6d4"
       ],
@@ -2155,7 +2149,7 @@
       "explain": "Bg2! The fianchetto puts the bishop on the long light-squared diagonal, slicing toward d5 and b7. Your own pawns on dark squares will never block it \u2014 a textbook good bishop."
      },
      {
-      "fen": "5bk1/pp3ppp/4p3/3pP3/3P4/8/PP1B1PPP/6K1 w - - 0 1",
+      "fen": "5bk1/p4ppp/4p3/3pP3/3P4/P7/3B1PPP/6K1 w - - 0 1",
       "solution": [
        "d2b4"
       ],

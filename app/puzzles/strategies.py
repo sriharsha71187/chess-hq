@@ -263,19 +263,21 @@ def academy_drills() -> list[dict]:
     """Every Academy drill shaped like a puzzle, with its strategy tags."""
     global _drills
     if _drills is None:
-        from ..learn import curriculum
+        from ..learn import curriculum, verified_drills
         out = []
         for t in curriculum():
             if t["id"] not in DRILL_TRACKS:
                 continue
             for l in t["lessons"]:
-                for n, d in enumerate(l.get("drills", [])):
+                for d in verified_drills(l):      # Stockfish-checked drills only
+                    n = d["n"]
                     tags = set(classify(d["fen"], d["solution"])) | set(LESSON_STRATEGIES.get(l["id"], []))
                     if not tags:
                         continue
                     out.append({
                         "id": None, "key": f"{l['id']}#{n}", "fen": d["fen"],
-                        "solution": d["solution"], "themes": [], "phase": None,
+                        "solution": d["solution"], "steps": d["steps"],
+                        "themes": [], "phase": None,
                         "difficulty": l.get("level", 1) + 1, "source": "academy",
                         "explanation": d.get("explain"), "hint": d.get("hint"),
                         "game_id": None, "rival": None, "reps": 0,

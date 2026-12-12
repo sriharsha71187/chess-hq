@@ -940,8 +940,23 @@ async function openings() {
 
 // ------------------------------------------------------------------- puzzles
 
+// one honest line about the Stockfish check every puzzle goes through
+function verifyNote(v) {
+  if (!v) return null;
+  if (!v.engine) return el("div", { class: "card", style: "margin-bottom:14px;border-color:var(--bad, #c0392b)" },
+    el("b", {}, "Stockfish isn't installed, so new puzzles are paused. "),
+    el("span", { class: "mut" }, "Every puzzle is checked by Stockfish before he sees it; install it (brew install stockfish) and they'll appear."));
+  const parts = [`${v.shown} checked by Stockfish and ready`];
+  if (v.pending) parts.push(`${v.pending} being checked${v.running ? " now" : ""}`);
+  if (v.removed) parts.push(`${v.removed} removed because Stockfish disagreed`);
+  if (v.shortened) parts.push(`${v.shortened} shortened to the part that holds up`);
+  return el("p", { class: "mut", style: "margin:-4px 0 14px;font-size:13px" },
+    "✓ " + parts.join(" · ") + ". He never sees a puzzle that hasn't passed.");
+}
+
 async function puzzles() {
-  const stats = await get("/puzzles/stats");
+  const [stats, verification] = await Promise.all([
+    get("/puzzles/stats"), get("/puzzles/verification").catch(() => null)]);
   main.innerHTML = "";
   main.append(
     el("div", { class: "row", style: "margin-bottom:12px" },
@@ -953,6 +968,7 @@ async function puzzles() {
     el("div", { class: "grid cols-4", style: "margin-bottom:14px" },
       tile("Queue", stats.total_puzzles), tile("Streak", `${stats.streak_days}🔥`),
       tile("Solved today", stats.solved_today), tile("Accuracy", stats.accuracy_pct != null ? `${stats.accuracy_pct}%` : "—")),
+    verifyNote(verification) || "",
     el("div", { class: "card tr-card", id: "trainer" },
       el("h2", { style: "margin:0 0 4px;font-size:17px" }, "Strategy training"),
       el("p", { class: "mut", style: "margin:0 0 12px" },

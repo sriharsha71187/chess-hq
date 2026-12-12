@@ -36,6 +36,8 @@ async def lifespan(_app: FastAPI):
     except Exception:
         pass
     _start_auto_sync()     # fetch new games on a schedule — fully hands-off
+    from .puzzles import verified
+    verified.start()       # Stockfish-check every puzzle before it can be shown
     _warm_progress()
     yield
 

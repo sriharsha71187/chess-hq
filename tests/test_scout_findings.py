@@ -56,10 +56,10 @@ def test_learn_plan_orders_and_counts():
         for i in range(3):
             conn.execute(
                 """INSERT INTO puzzles (source, game_id, ply, fen, solution, themes,
-                     difficulty, rival, created_at, due_at)
+                     difficulty, rival, created_at, due_at, verify_status)
                    VALUES ('rival_prep', NULL, ?, 'fen', '[]',
                            '["left_piece_hanging"]', 3, 'TestKid',
-                           '2026-08-15T00:00:00Z', '2026-08-15T00:00:00Z')""", (i,))
+                           '2026-08-15T00:00:00Z', '2026-08-15T00:00:00Z', 'ok')""", (i,))
     weaknesses = [{"motif": "left_piece_hanging", "label": "Left a piece hanging", "count": 7}]
     weapons = [{"motif": "played_fork", "label": "Played a fork", "count": 5}]
     repertoire = {"white": [{"opening": "Italian Game", "n": 6, "w": 5, "win_pct": 83}],
@@ -83,14 +83,14 @@ def test_theme_filtered_rival_puzzles():
     with db.tx() as conn:
         conn.execute(
             """INSERT INTO puzzles (source, ply, fen, solution, themes, difficulty,
-                 rival, created_at, due_at)
+                 rival, created_at, due_at, verify_status)
                VALUES ('rival_prep', 0, 'fen', '["e2e4"]', '["allowed_fork"]', 3,
-                       'Kid', '2026-08-15T00:00:00Z', '2026-08-15T00:00:00Z')""")
+                       'Kid', '2026-08-15T00:00:00Z', '2026-08-15T00:00:00Z', 'ok')""")
         conn.execute(
             """INSERT INTO puzzles (source, ply, fen, solution, themes, difficulty,
-                 rival, created_at, due_at)
+                 rival, created_at, due_at, verify_status)
                VALUES ('rival_prep', 1, 'fen', '["d2d4"]', '["back_rank"]', 3,
-                       'Kid', '2026-08-15T00:00:00Z', '2026-08-15T00:00:00Z')""")
+                       'Kid', '2026-08-15T00:00:00Z', '2026-08-15T00:00:00Z', 'ok')""")
     assert len(scheduler.daily_set(rival="Kid")) == 2
     only = scheduler.daily_set(rival="Kid", theme="allowed_fork")
     assert len(only) == 1

@@ -1,0 +1,3015 @@
+{
+ "drills": {
+  "defense-escape-early#0": {
+   "final_wp": 89.7,
+   "goal": "best",
+   "hash": "b644945b02f0528d8715425835fb5337506aea4c",
+   "note": "",
+   "solution": [
+    "e8d7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e8d7",
+      "a8a1",
+      "e8d8",
+      "a8a7",
+      "a8c8"
+     ],
+     "good": [
+      "e8f8",
+      "a8a5",
+      "a8a3",
+      "a8a2",
+      "a8b8",
+      "a8a4",
+      "a8d8"
+     ]
+    }
+   ]
+  },
+  "defense-escape-early#1": {
+   "final_wp": 50.0,
+   "goal": "best",
+   "hash": "6b3cfdcddb81cd24055e8091df9e502f13189142",
+   "note": "",
+   "solution": [
+    "f8e7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f8e7",
+      "c6a5",
+      "h7h6",
+      "a7a6",
+      "g7g6",
+      "c8e6",
+      "a7a5",
+      "c8d7",
+      "a8b8",
+      "c8g4"
+     ],
+     "good": [
+      "c6e7",
+      "c6b8",
+      "d8d7",
+      "b7b6",
+      "h8g8",
+      "h7h5",
+      "d8e7",
+      "c6d4"
+     ]
+    }
+   ]
+  },
+  "defense-f7#0": {
+   "final_wp": 51.7,
+   "goal": "best",
+   "hash": "a6164c49bc5d8f75e53857cb1e9aaba4e45ea74b",
+   "note": "",
+   "solution": [
+    "g7g6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g7g6",
+      "d8e7"
+     ],
+     "good": [
+      "d8f6",
+      "g8h6"
+     ]
+    }
+   ]
+  },
+  "defense-f7#1": {
+   "final_wp": 53.3,
+   "goal": "best",
+   "hash": "00f11f33c5bf993ec47b704572e7b521caceb1ab",
+   "note": "",
+   "solution": [
+    "g8f6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g8f6",
+      "d8f6",
+      "d8e7",
+      "g8h6"
+     ],
+     "good": [
+      "f7f5",
+      "f7f6"
+     ]
+    }
+   ]
+  },
+  "defense-f7#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "6856f22d6934150986eb7ff9ab221071f2dc0182",
+   "note": "",
+   "solution": [
+    "h5f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h5f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "defense-four-answers#0": {
+   "final_wp": 97.5,
+   "goal": "best",
+   "hash": "6ce7852844f239ea7b51c4c8c23b0385ba228eb6",
+   "note": "",
+   "solution": [
+    "d5c4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d5c4"
+     ],
+     "good": [
+      "d5b7",
+      "d5h5",
+      "d5d4",
+      "d5a8",
+      "d5c6",
+      "d5g5",
+      "d5d8",
+      "d5d1",
+      "d5c5",
+      "d5f7",
+      "d5e6",
+      "d5f5",
+      "d5d7",
+      "d5e5",
+      "d5d3",
+      "d5e4",
+      "d5d6",
+      "d5a5",
+      "d5d2"
+     ]
+    }
+   ]
+  },
+  "defense-four-answers#1": {
+   "final_wp": 2.5,
+   "goal": "best",
+   "hash": "cdd5e74b577b5e4ad3ab52edd81442a2142167a5",
+   "note": "",
+   "solution": [
+    "f8f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f8f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "defense-stalemate#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "41d3b9a09ffba62891cdaf5fb84e83c245f3910f",
+   "note": "",
+   "solution": [
+    "f1f8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f1f8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "defense-trade-attackers#0": {
+   "final_wp": 87.5,
+   "goal": "best",
+   "hash": "aa248ec173491cafe3f205a0bbf7981b1ed95d46",
+   "note": "",
+   "solution": [
+    "d4d6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4d6",
+      "e1e8"
+     ],
+     "good": [
+      "d4b2",
+      "d4e3",
+      "d4a1",
+      "d4c3",
+      "d4e4",
+      "d4c4",
+      "d4a4",
+      "d4g4",
+      "d4e5",
+      "d4a7",
+      "e1e4",
+      "d4h4",
+      "d4d1",
+      "e1d1"
+     ]
+    }
+   ]
+  },
+  "endgames-opposition#0": {
+   "final_wp": 97.5,
+   "goal": "best",
+   "hash": "79e51259c380cb417d7f541aa46b145089cc086b",
+   "note": "",
+   "solution": [
+    "e5d5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e5d5",
+      "e5f5",
+      "e3e4"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-opposition#1": {
+   "final_wp": 49.2,
+   "goal": "best",
+   "hash": "9b9282b268b39deeaa3c42206b0f54889b60961f",
+   "note": "",
+   "solution": [
+    "e7e6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e7e6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-opposition#2": {
+   "final_wp": 49.7,
+   "goal": "best",
+   "hash": "2c21d2252bd1d966521cb7c7aade7566e46404fb",
+   "note": "",
+   "solution": [
+    "d7e7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d7e7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-pawn-race#0": {
+   "final_wp": 100.0,
+   "goal": "best",
+   "hash": "e7fc3df27f4e8f6bab7e93e21a2b761215d69ab8",
+   "note": "",
+   "solution": [
+    "h2h1q",
+    "e4e5",
+    "h1a8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h2h1q"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "h1a8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-pawn-race#1": {
+   "final_wp": 97.5,
+   "goal": "best",
+   "hash": "99d398aab097dac22647e0abe793cf87833078b2",
+   "note": "",
+   "solution": [
+    "a2a1q"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a2a1q"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-pawn-race#2": {
+   "final_wp": 97.5,
+   "goal": "best",
+   "hash": "a87c3aba0c4a9f220149ce41a243c2df41ce4699",
+   "note": "",
+   "solution": [
+    "h4h3"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h4h3",
+      "g5g6",
+      "g5f6",
+      "g5f4",
+      "g5g4",
+      "g5h5",
+      "g5h6",
+      "g5f5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-queen-mate#0": {
+   "final_wp": 100.0,
+   "goal": "best",
+   "hash": "c0d1230eec29d111b533aa4bf9bde74f80c44160",
+   "note": "",
+   "solution": [
+    "c2c4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c2c4",
+      "c2c6",
+      "c2g6",
+      "c2d2",
+      "c2h7"
+     ],
+     "good": [
+      "c2h2",
+      "c2c7",
+      "c2c8",
+      "c2g2",
+      "c2c5",
+      "e1e2",
+      "c2f2",
+      "e1f1",
+      "e1d2",
+      "c2b2",
+      "c2b3",
+      "c2b1",
+      "e1f2",
+      "c2d3"
+     ]
+    }
+   ]
+  },
+  "endgames-queen-mate#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "e66c29e62d8f14431784e4537eb8b2ba3879fd6b",
+   "note": "",
+   "solution": [
+    "d3d8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d3d8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-queen-mate#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "d492b76e49465afcc96783df7f370d4fa4d15327",
+   "note": "",
+   "solution": [
+    "e6f7",
+    "h8h7",
+    "g2g7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e6f7",
+      "e6f6"
+     ],
+     "good": [
+      "e6e7",
+      "g2g5",
+      "g2g3",
+      "g2g4"
+     ]
+    },
+    {
+     "accept": [
+      "g2g7",
+      "g2h3",
+      "g2h2",
+      "g2h1"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-queen-mate#3": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "385b300dd98ba10cbe5db8ed6cf068f163025618",
+   "note": "",
+   "solution": [
+    "g1a1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g1a1"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-rook-behind-pawn#0": {
+   "final_wp": 50.0,
+   "goal": "best",
+   "hash": "3107393712c990ab313e6b35c0ef513bd6669fc2",
+   "note": "",
+   "solution": [
+    "d1a1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d1a1",
+      "d1d4"
+     ],
+     "good": [
+      "g1h1",
+      "d1d6",
+      "d1d3",
+      "g1h2",
+      "d1d2",
+      "g1g2",
+      "d1b1",
+      "d1d5",
+      "d1f1",
+      "a4a5",
+      "d1d7",
+      "d1e1",
+      "d1c1",
+      "g1f1",
+      "g1f2"
+     ]
+    }
+   ]
+  },
+  "endgames-rook-behind-pawn#1": {
+   "final_wp": 87.5,
+   "goal": "best",
+   "hash": "e19965183523d1a63b42f49f3fd646a44afbfb31",
+   "note": "",
+   "solution": [
+    "d1a1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d1a1",
+      "g7g6",
+      "d1d3",
+      "g7f6",
+      "d1d4",
+      "g7g8",
+      "d1d5",
+      "d1d6",
+      "d1d2",
+      "d1d7",
+      "g7f8",
+      "d1b1",
+      "d1e1",
+      "g7f7",
+      "g7h6",
+      "g7h8",
+      "d1c1",
+      "g7h7",
+      "d1d8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-rook-behind-pawn#2": {
+   "final_wp": 86.3,
+   "goal": "best",
+   "hash": "eb28fd207cb61a15921587c8be756bbe64adb6c9",
+   "note": "",
+   "solution": [
+    "a2a1q",
+    "e1a1",
+    "a8a1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a2a1q",
+      "g7f6",
+      "g7f7",
+      "g7f8"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "a8a1"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-rook-mate#0": {
+   "final_wp": 85.8,
+   "goal": "best",
+   "hash": "d9085c3f6e67a84b0e020912ce0ae913f493860f",
+   "note": "",
+   "solution": [
+    "a1a4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a1a4",
+      "e2d2",
+      "a1b1",
+      "a1a8",
+      "a1g1",
+      "e2f3",
+      "a1h1",
+      "e2f2",
+      "a1a6",
+      "a1f1",
+      "a1a3",
+      "a1a2",
+      "e2d3",
+      "a1d1",
+      "a1e1",
+      "e2f1",
+      "a1c1",
+      "e2d1",
+      "a1a7",
+      "e2e1"
+     ],
+     "good": [
+      "a1a5",
+      "e2e3"
+     ]
+    }
+   ]
+  },
+  "endgames-rook-mate#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "39f00eb1edb0322ef8d31c1be91474742e9b179e",
+   "note": "",
+   "solution": [
+    "h1h8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h1h8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-rook-mate#2": {
+   "final_wp": 100.0,
+   "goal": "best",
+   "hash": "4b0486adc6d18cf152480955081dc8d6a05945d1",
+   "note": "",
+   "solution": [
+    "e6d6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e6d6",
+      "h7g7",
+      "h7e7",
+      "h7f7",
+      "h7b7",
+      "e6f5",
+      "h7a7",
+      "e6e5",
+      "h7d7",
+      "e6d5",
+      "e6f6"
+     ],
+     "good": [
+      "h7h5",
+      "h7h1",
+      "h7h6",
+      "h7h3",
+      "h7h4",
+      "h7h2",
+      "h7h8"
+     ]
+    }
+   ]
+  },
+  "endgames-rook-mate#3": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "a893b25d72069846765570c1db47e36f90453e3a",
+   "note": "",
+   "solution": [
+    "c6b6",
+    "a8b8",
+    "h7h8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c6b6"
+     ],
+     "good": [
+      "h7h3",
+      "h7h8",
+      "h7h4",
+      "h7h2"
+     ]
+    },
+    {
+     "accept": [
+      "h7h8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-square-rule#0": {
+   "final_wp": 50.0,
+   "goal": "best",
+   "hash": "22ae70ab3ffebbc7164380b30188769028648f93",
+   "note": "",
+   "solution": [
+    "f5e5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f5e5",
+      "f5e6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-square-rule#1": {
+   "final_wp": 97.5,
+   "goal": "best",
+   "hash": "07cdc9ba68a7496a94c4a9069f4a2c7ba4ce6b04",
+   "note": "",
+   "solution": [
+    "b4b5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b4b5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "endgames-square-rule#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "ba2dc220c3bafc32f61c98ae6901b2a84e95b363",
+   "note": "",
+   "solution": [
+    "c7c8q"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c7c8q"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-back-rank#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "9bf6d5a0fafa8fb9778f1683f4fe71b3f4cbc599",
+   "note": "",
+   "solution": [
+    "e1e8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e1e8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-back-rank#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "675d9ad226e2fef393d79fcfdaaf6a8fe710b750",
+   "note": "",
+   "solution": [
+    "d1d8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d1d8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-back-rank#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "3b2b957103222cbc9c7d1a04468e976258010c09",
+   "note": "",
+   "solution": [
+    "e4e8",
+    "a8e8",
+    "e2e8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e4e8"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "e2e8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-back-rank#3": {
+   "final_wp": 14.8,
+   "goal": "best",
+   "hash": "ab0c6292ebb17930f1636929c7a52be1ab8fd85d",
+   "note": "",
+   "solution": [
+    "g7h6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g7h6"
+     ],
+     "good": [
+      "f7f5",
+      "f7f6"
+     ]
+    }
+   ]
+  },
+  "mates-in-one-gallery#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "78155cb79abc4458a17ef238d838c107d4c02d26",
+   "note": "",
+   "solution": [
+    "g5f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g5f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-one-gallery#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "29b434c80e129a1225549347b39dba0ca1751d36",
+   "note": "",
+   "solution": [
+    "h3e6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h3e6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-one-gallery#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "e85c3518e8095c8240b16ad7bfb0718d26a77619",
+   "note": "",
+   "solution": [
+    "h5h7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h5h7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-one-gallery#3": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "eae84d5813f380d5bd9adc9b3cebec09add56ff6",
+   "note": "",
+   "solution": [
+    "b7h7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b7h7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-one-gallery#4": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "0a94ae217aa62ceeb59c2659374620b31626dca6",
+   "note": "",
+   "solution": [
+    "a1a8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a1a8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-two#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "d9d3e6d526e2918e77359a30a2ce394e9c9abded",
+   "note": "",
+   "solution": [
+    "e2e8",
+    "a8e8",
+    "e1e8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e2e8"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "e1e8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-two#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "51d04b48a06b5a0e2cc6b94ff397bf2222cefe05",
+   "note": "",
+   "solution": [
+    "h5h7",
+    "g8f8",
+    "h7f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h5h7"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "h7f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-two#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "9a1dfb379a57ce2b99e69e5cd2af477acbfb9ab1",
+   "note": "",
+   "solution": [
+    "e6g8",
+    "f8g8",
+    "h6f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e6g8"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "h6f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-in-two#3": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "5939c18fa3b9b0318bbf06aa2d14bb0eee14e332",
+   "note": "",
+   "solution": [
+    "a7g7",
+    "h6h5",
+    "g7g5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a7g7",
+      "a7d7",
+      "f6f5",
+      "a7g1"
+     ],
+     "good": [
+      "a7c5",
+      "a7a5"
+     ]
+    },
+    {
+     "accept": [
+      "g7g5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-king-queen-box#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "265875e95530e0fc22c8b9875f4aca6dde97a267",
+   "note": "",
+   "solution": [
+    "a7g7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a7g7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-king-queen-box#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "8e6aebc51b71adafbabb0b48e195d592e103e017",
+   "note": "",
+   "solution": [
+    "d1d8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d1d8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-king-queen-box#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "a444fd0cecdc471fcc8eb7237bfb7282d3ee2d18",
+   "note": "",
+   "solution": [
+    "b3b8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b3b8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-king-queen-box#3": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "f7166747aa6c95d99c8e3047d037d52750e7f155",
+   "note": "",
+   "solution": [
+    "b5b6",
+    "b8a8",
+    "h3c8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b5b6"
+     ],
+     "good": [
+      "h3d7",
+      "b5c6",
+      "h3h7"
+     ]
+    },
+    {
+     "accept": [
+      "h3c8",
+      "h3h8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-ladder#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "f74057aab5018b826e749609722e2413505e9bf4",
+   "note": "",
+   "solution": [
+    "b1b8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b1b8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-ladder#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "7bc6753affa463e4371b1d06d6d4cf12770ee600",
+   "note": "",
+   "solution": [
+    "b5b7",
+    "d7c8",
+    "a6a7",
+    "c8d8",
+    "a7a8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b5b7"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "a6a7"
+     ],
+     "good": [
+      "b7f7",
+      "b7g7",
+      "b7h7",
+      "b7e7"
+     ]
+    },
+    {
+     "accept": [
+      "a7a8",
+      "b7b8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-ladder#2": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "f37940ec71a18e0e3f9bc727ef7ccf5b634b1634",
+   "note": "",
+   "solution": [
+    "h1h8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h1h8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-ladder#3": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "08e6c9ea5881cea5e2517e2c3a54fa095b4686f2",
+   "note": "",
+   "solution": [
+    "g5g7",
+    "c7b8",
+    "h6h8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g5g7"
+     ],
+     "good": [
+      "g5g3",
+      "g5g8",
+      "g5g4",
+      "g2g3",
+      "g2f3"
+     ]
+    },
+    {
+     "accept": [
+      "h6h8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-scholars#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "6856f22d6934150986eb7ff9ab221071f2dc0182",
+   "note": "",
+   "solution": [
+    "h5f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h5f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "mates-scholars#1": {
+   "final_wp": 52.3,
+   "goal": "best",
+   "hash": "1e12f8078ad549737a68d0a3e4b27eff9cf45cfc",
+   "note": "",
+   "solution": [
+    "b8c6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b8c6",
+      "d7d6",
+      "d8e7",
+      "d8f6"
+     ],
+     "good": [
+      "g8f6",
+      "f8d6"
+     ]
+    }
+   ]
+  },
+  "mates-scholars#2": {
+   "final_wp": 51.7,
+   "goal": "best",
+   "hash": "a6164c49bc5d8f75e53857cb1e9aaba4e45ea74b",
+   "note": "",
+   "solution": [
+    "g7g6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g7g6",
+      "d8e7"
+     ],
+     "good": [
+      "d8f6",
+      "g8h6"
+     ]
+    }
+   ]
+  },
+  "mates-scholars#3": {
+   "final_wp": 80.2,
+   "goal": "best",
+   "hash": "6ba7f62b3c43af5ce315745ca4159b8907b4663f",
+   "note": "",
+   "solution": [
+    "c6d4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c6d4"
+     ],
+     "good": [
+      "d7d5",
+      "d8e7"
+     ]
+    }
+   ]
+  },
+  "openings-beat-scholars-mate#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "6856f22d6934150986eb7ff9ab221071f2dc0182",
+   "note": "",
+   "solution": [
+    "h5f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h5f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "openings-beat-scholars-mate#1": {
+   "final_wp": 53.3,
+   "goal": "best",
+   "hash": "00f11f33c5bf993ec47b704572e7b521caceb1ab",
+   "note": "",
+   "solution": [
+    "g8f6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g8f6",
+      "d8f6",
+      "d8e7",
+      "g8h6"
+     ],
+     "good": [
+      "f7f5",
+      "f7f6"
+     ]
+    }
+   ]
+  },
+  "openings-beat-scholars-mate#2": {
+   "final_wp": 79.6,
+   "goal": "best",
+   "hash": "94970225a18faee9c15b39008eb750d067104351",
+   "note": "",
+   "solution": [
+    "c6d4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c6d4",
+      "d7d5"
+     ],
+     "good": [
+      "f8g7",
+      "f8e7",
+      "b7b5",
+      "h7h6"
+     ]
+    }
+   ]
+  },
+  "openings-black-vs-e4#0": {
+   "final_wp": 47.4,
+   "goal": "best",
+   "hash": "bbafd499961a046aaae1a549f23b5dc27023de68",
+   "note": "",
+   "solution": [
+    "b8c6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b8c6",
+      "g8f6",
+      "d7d6",
+      "d7d5"
+     ],
+     "good": [
+      "f8d6",
+      "d8e7"
+     ]
+    }
+   ]
+  },
+  "openings-black-vs-e4#1": {
+   "final_wp": 52.3,
+   "goal": "best",
+   "hash": "1e12f8078ad549737a68d0a3e4b27eff9cf45cfc",
+   "note": "",
+   "solution": [
+    "b8c6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b8c6",
+      "d7d6",
+      "d8e7",
+      "d8f6"
+     ],
+     "good": [
+      "g8f6",
+      "f8d6"
+     ]
+    }
+   ]
+  },
+  "openings-black-vs-e4#2": {
+   "final_wp": 51.7,
+   "goal": "best",
+   "hash": "a6164c49bc5d8f75e53857cb1e9aaba4e45ea74b",
+   "note": "",
+   "solution": [
+    "g7g6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g7g6",
+      "d8e7"
+     ],
+     "good": [
+      "d8f6",
+      "g8h6"
+     ]
+    }
+   ]
+  },
+  "openings-italian-game#0": {
+   "final_wp": 51.4,
+   "goal": "best",
+   "hash": "928876715a9a177a196b60c986411a7abbba0912",
+   "note": "",
+   "solution": [
+    "f1c4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f1c4",
+      "f1b5",
+      "d2d4",
+      "b1c3",
+      "a2a3",
+      "h2h3",
+      "a2a4",
+      "d2d3",
+      "f1e2",
+      "h2h4",
+      "g2g3",
+      "f1d3"
+     ],
+     "good": [
+      "c2c3",
+      "c2c4",
+      "b2b3",
+      "d1e2",
+      "b1a3",
+      "f3g1"
+     ]
+    }
+   ]
+  },
+  "openings-italian-game#1": {
+   "final_wp": 52.1,
+   "goal": "best",
+   "hash": "b6964edb4b604305fab5251db1730345de015bfd",
+   "note": "",
+   "solution": [
+    "c2c3"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c2c3",
+      "b1c3",
+      "d2d3",
+      "e1g1",
+      "a2a4",
+      "h2h3",
+      "c4b3",
+      "a2a3",
+      "d1e2",
+      "c4b5"
+     ],
+     "good": [
+      "d2d4",
+      "b2b4",
+      "c4d5",
+      "b1a3",
+      "c4e2",
+      "b2b3",
+      "e1f1",
+      "c4d3"
+     ]
+    }
+   ]
+  },
+  "openings-italian-game#2": {
+   "final_wp": 51.5,
+   "goal": "best",
+   "hash": "9a90345387a030d48415d62bf9e7a6c731611b72",
+   "note": "",
+   "solution": [
+    "d2d3"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d2d3",
+      "b2b4",
+      "d2d4",
+      "d1e2"
+     ],
+     "good": [
+      "d1c2",
+      "e1g1"
+     ]
+    }
+   ]
+  },
+  "openings-three-rules#0": {
+   "final_wp": 52.9,
+   "goal": "best",
+   "hash": "090323f58c5f9049f23759b22e03bf08e373ae39",
+   "note": "",
+   "solution": [
+    "g1f3"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g1f3",
+      "b1c3",
+      "f1c4"
+     ],
+     "good": [
+      "d2d4",
+      "f1e2",
+      "d2d3"
+     ]
+    }
+   ]
+  },
+  "openings-three-rules#1": {
+   "final_wp": 51.7,
+   "goal": "best",
+   "hash": "0e9b6eb5972feaeb8fa9fecb71e0b0c8a8215597",
+   "note": "",
+   "solution": [
+    "e1g1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e1g1",
+      "c2c3",
+      "b1c3",
+      "d2d3",
+      "a2a4",
+      "h2h3",
+      "c4b3",
+      "a2a3",
+      "d1e2",
+      "c4b5"
+     ],
+     "good": [
+      "d2d4",
+      "b2b4",
+      "c4d5",
+      "b1a3",
+      "c4e2",
+      "b2b3",
+      "e1f1",
+      "c4d3"
+     ]
+    }
+   ]
+  },
+  "openings-three-rules#2": {
+   "final_wp": 46.5,
+   "goal": "best",
+   "hash": "3e4a34eb56d41719f311611a0beda1843de1a72f",
+   "note": "",
+   "solution": [
+    "e7e5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e7e5",
+      "c7c5",
+      "c7c6",
+      "e7e6",
+      "d7d6",
+      "b8c6",
+      "g8f6",
+      "a7a6",
+      "d7d5",
+      "g7g6"
+     ],
+     "good": [
+      "h7h6",
+      "b7b6",
+      "a7a5",
+      "g8h6",
+      "b8a6",
+      "h7h5",
+      "f7f6",
+      "b7b5"
+     ]
+    }
+   ]
+  },
+  "openings-traps#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "02fbb636ffea387476475ce07d2835c297a771ac",
+   "note": "",
+   "solution": [
+    "c4f7",
+    "e8e7",
+    "c3d5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c4f7"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "c3d5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "openings-traps#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "ed5a5cec33cce08abec01391cc4f5e2874f5cbc4",
+   "note": "",
+   "solution": [
+    "d4f3"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4f3"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "openings-traps#2": {
+   "final_wp": 47.5,
+   "goal": "best",
+   "hash": "70707269abe2d824560496ccd2b4bf44ad8a1f38",
+   "note": "",
+   "solution": [
+    "d7d5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d7d5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "openings-traps#3": {
+   "final_wp": 48.2,
+   "goal": "best",
+   "hash": "7934ca779dc8f74d70ac4ca761e4de92746995c9",
+   "note": "",
+   "solution": [
+    "c6a5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c6a5",
+      "c6d4",
+      "b7b5",
+      "c6b4"
+     ],
+     "good": [
+      "f6d5",
+      "c6e7"
+     ]
+    }
+   ]
+  },
+  "openings-vs-d4#0": {
+   "final_wp": 46.6,
+   "goal": "best",
+   "hash": "c6de611b3a810e93d75be6861cae65f344a76115",
+   "note": "",
+   "solution": [
+    "d7d5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d7d5",
+      "g8f6",
+      "c7c6",
+      "e7e6",
+      "d7d6",
+      "f7f5",
+      "g7g6",
+      "h7h6",
+      "a7a6"
+     ],
+     "good": [
+      "c7c5",
+      "b7b6",
+      "a7a5",
+      "b8c6",
+      "b8a6",
+      "h7h5",
+      "g8h6",
+      "b7b5",
+      "f7f6"
+     ]
+    }
+   ]
+  },
+  "openings-vs-d4#1": {
+   "final_wp": 45.9,
+   "goal": "best",
+   "hash": "ed95d91b8614581629e57dd4f9832cd71727efa2",
+   "note": "",
+   "solution": [
+    "e7e6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e7e6",
+      "c7c6",
+      "d5c4",
+      "b8c6",
+      "c7c5",
+      "g7g6",
+      "e7e5",
+      "g8f6"
+     ],
+     "good": [
+      "c8f5",
+      "h7h6",
+      "d8d6",
+      "c8e6",
+      "a7a6",
+      "b7b6",
+      "b7b5",
+      "h7h5",
+      "a7a5",
+      "d8d7"
+     ]
+    }
+   ]
+  },
+  "openings-vs-d4#2": {
+   "final_wp": 81.0,
+   "goal": "best",
+   "hash": "dd8b29416f947b8d01068769d0cf653ea5adde68",
+   "note": "",
+   "solution": [
+    "f6d5",
+    "g5d8",
+    "f8b4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f6d5"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "f8b4"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-good-bad-bishop#0": {
+   "final_wp": 50.0,
+   "goal": "best",
+   "hash": "bb5ced025cd30c360f008d0b0c3eb18c63e404e3",
+   "note": "",
+   "solution": [
+    "f1g2"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f1g2",
+      "a2a4",
+      "d3d4",
+      "f2f3",
+      "g1h1",
+      "c2c3",
+      "f1h3",
+      "f1e2",
+      "g1g2",
+      "h2h3",
+      "b2b4",
+      "f2f4",
+      "h2h4",
+      "b2b3",
+      "c2c4",
+      "a2a3",
+      "g3g4"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-good-bad-bishop#1": {
+   "final_wp": 49.4,
+   "goal": "best",
+   "hash": "e479f38a47add24226f8cf20699282150c995af0",
+   "note": "",
+   "solution": [
+    "d2b4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d2b4",
+      "a3a4",
+      "d2c1"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-good-bad-bishop#2": {
+   "final_wp": 84.1,
+   "goal": "best",
+   "hash": "d1de490fd73deaaf04c69acabefbeaf5ba7f4018",
+   "note": "",
+   "solution": [
+    "f6d4",
+    "g1f1",
+    "d4a7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f6d4"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "d4a7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-knight-outposts#0": {
+   "final_wp": 49.0,
+   "goal": "best",
+   "hash": "3ed313e2f2c41216705ef3dd9c916340d9c2c9f8",
+   "note": "",
+   "solution": [
+    "c3d5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c3d5",
+      "f2f4",
+      "g1f1",
+      "h2h3",
+      "f2f3",
+      "g2g3",
+      "h2h4",
+      "c3d1",
+      "e4e5",
+      "c3e2",
+      "c3b5",
+      "a2a4",
+      "g2g4",
+      "g1h1"
+     ],
+     "good": [
+      "c3b1",
+      "c3a4"
+     ]
+    }
+   ]
+  },
+  "strategy-knight-outposts#1": {
+   "final_wp": 68.7,
+   "goal": "best",
+   "hash": "d04faf1b22f4518341a2164fcbf80298a4336083",
+   "note": "",
+   "solution": [
+    "c6d4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c6d4",
+      "f6f5",
+      "g8f7",
+      "g8f8",
+      "h7h6",
+      "c6d8",
+      "c6e7",
+      "g7g6",
+      "b7b6",
+      "a7a5",
+      "c6a5",
+      "c6b4",
+      "g8h8",
+      "a7a6"
+     ],
+     "good": [
+      "c6b8",
+      "g7g5",
+      "e5e4"
+     ]
+    }
+   ]
+  },
+  "strategy-knight-outposts#2": {
+   "final_wp": 89.2,
+   "goal": "best",
+   "hash": "ecd1c2503e365483b65b46f2d981e5ba558f2668",
+   "note": "",
+   "solution": [
+    "d4e2",
+    "g1f1",
+    "e2c1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4e2"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "e2c1"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-make-a-plan#0": {
+   "final_wp": 64.2,
+   "goal": "best",
+   "hash": "480ea76ce97d33b1d9583ccdaabdbdac508e0ad4",
+   "note": "",
+   "solution": [
+    "h3f4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h3f4"
+     ],
+     "good": [
+      "g1f1",
+      "h3g5",
+      "b2b3",
+      "f2f3",
+      "g1g2"
+     ]
+    }
+   ]
+  },
+  "strategy-make-a-plan#1": {
+   "final_wp": 50.0,
+   "goal": "best",
+   "hash": "a34eb4fd03b27ae0e7143571386abb1892fb737b",
+   "note": "",
+   "solution": [
+    "a8e8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a8e8",
+      "g8f8",
+      "a7a5",
+      "a8d8",
+      "c7c6",
+      "f7f5",
+      "a7a6",
+      "d6d5",
+      "b7b6",
+      "a8c8",
+      "f7f6",
+      "h7h6",
+      "g7g6",
+      "a8b8",
+      "h7h5",
+      "c7c5",
+      "a8f8",
+      "b7b5",
+      "g7g5",
+      "g8h8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-make-a-plan#2": {
+   "final_wp": 88.6,
+   "goal": "best",
+   "hash": "31ae00d57f5e819b9584196ee9544f90b0ab1d5b",
+   "note": "",
+   "solution": [
+    "c8b7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c8b7",
+      "c8a6",
+      "f8d8",
+      "f7f6",
+      "f7f5",
+      "g8h8",
+      "g7g5",
+      "f8e8",
+      "g7g6",
+      "e6e5",
+      "c8d7",
+      "h7h6",
+      "a7a5",
+      "h7h5",
+      "a7a6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-open-files-seventh-rank#0": {
+   "final_wp": 50.5,
+   "goal": "best",
+   "hash": "905e06a5d186211d4b70bd2292ff2784d4505b5b",
+   "note": "",
+   "solution": [
+    "a1e1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a1e1",
+      "a1d1",
+      "g1f1",
+      "b2b3",
+      "a2a4",
+      "h2h3",
+      "b2b4",
+      "a2a3",
+      "g2g3",
+      "f2f3",
+      "a1c1",
+      "a1b1",
+      "c2c3",
+      "h2h4",
+      "g2g4",
+      "a1f1",
+      "f2f4"
+     ],
+     "good": [
+      "c2c4"
+     ]
+    }
+   ]
+  },
+  "strategy-open-files-seventh-rank#1": {
+   "final_wp": 57.0,
+   "goal": "best",
+   "hash": "61959635d4dd5f4f39cd3b2c7e42a5e0a82a16ba",
+   "note": "",
+   "solution": [
+    "e1e7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e1e7",
+      "f2f3"
+     ],
+     "good": [
+      "e1c1",
+      "e1e5",
+      "g1f1",
+      "g2g3"
+     ]
+    }
+   ]
+  },
+  "strategy-open-files-seventh-rank#2": {
+   "final_wp": 90.4,
+   "goal": "best",
+   "hash": "1515f777d4fd78d0e07b58b5966828f419048dc1",
+   "note": "",
+   "solution": [
+    "d8d2"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d8d2"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "strategy-trade-when-ahead#0": {
+   "final_wp": 90.7,
+   "goal": "best",
+   "hash": "46ac8bdfe44d2e8a0bc7b12203d3494ebc8787cd",
+   "note": "",
+   "solution": [
+    "d4d6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4d6"
+     ],
+     "good": [
+      "f2f4",
+      "c2c3",
+      "h2h4",
+      "d1d3",
+      "g1h1",
+      "d4d3",
+      "d4d5",
+      "d1e1",
+      "d4a1",
+      "d4d2",
+      "d1b1",
+      "a2a3",
+      "g1f1",
+      "g2g4",
+      "h2h3",
+      "c2c4",
+      "a2a4"
+     ]
+    }
+   ]
+  },
+  "strategy-trade-when-ahead#1": {
+   "final_wp": 88.6,
+   "goal": "best",
+   "hash": "5ee8271ceef789b9e984c4f060bec311c69a2733",
+   "note": "",
+   "solution": [
+    "e7e2"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e7e2",
+      "e7g5",
+      "e7f6",
+      "e7h4",
+      "e7d6",
+      "g8f8",
+      "e7d8",
+      "g7g6",
+      "c5d6",
+      "d7e8",
+      "d7e6",
+      "e7f8",
+      "d7c6",
+      "e7e8",
+      "b7b6",
+      "a7a5"
+     ],
+     "good": [
+      "d7b5",
+      "e7e6"
+     ]
+    }
+   ]
+  },
+  "tactics-discovered-attacks#0": {
+   "final_wp": 91.4,
+   "goal": "best",
+   "hash": "51236abb0d68aa11f9671f8ef43408b9ccbb5d96",
+   "note": "",
+   "solution": [
+    "e5g6",
+    "e8d7",
+    "g6h8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e5g6"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "g6h8"
+     ],
+     "good": [
+      "e1d1"
+     ]
+    }
+   ]
+  },
+  "tactics-discovered-attacks#1": {
+   "final_wp": 76.2,
+   "goal": "best",
+   "hash": "a344d6f043fcce2abafa517edce52a65f3446df4",
+   "note": "",
+   "solution": [
+    "d4e6",
+    "h8g8",
+    "e6d8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4e6",
+      "d4c6"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "e6d8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "tactics-knight-forks#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "d74b52af4a6311b2406323f8523fe256c35dea33",
+   "note": "",
+   "solution": [
+    "g5f7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g5f7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "tactics-knight-forks#1": {
+   "final_wp": 45.7,
+   "goal": "best",
+   "hash": "59992b0edc3ec4e61ad76294ebc86bd7a7440199",
+   "note": "",
+   "solution": [
+    "f5e7",
+    "g8f8",
+    "e7c6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f5e7"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "e7c6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "tactics-knight-forks#2": {
+   "final_wp": 46.5,
+   "goal": "best",
+   "hash": "d2e3a03191f70e5d608bbd5c3a953e3489c9bb77",
+   "note": "",
+   "solution": [
+    "e4f6",
+    "g8g7",
+    "f6d5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e4f6"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "f6d5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "tactics-pawn-queen-forks#0": {
+   "final_wp": 7.0,
+   "goal": "best",
+   "hash": "3538ec86df4d30fe34e69e124ad8667fbc3b7b01",
+   "note": "",
+   "solution": [
+    "d4d5",
+    "c6e5",
+    "d5e6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4d5"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "d5e6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "tactics-pawn-queen-forks#1": {
+   "final_wp": 83.8,
+   "goal": "best",
+   "hash": "02e8a24eb62d668c23545f36838ed273f1424215",
+   "note": "",
+   "solution": [
+    "b1e4",
+    "e8d7",
+    "e4a8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "b1e4"
+     ],
+     "good": [
+      "g1f1",
+      "g2g4",
+      "h2h3",
+      "g2g3"
+     ]
+    },
+    {
+     "accept": [
+      "e4a8"
+     ],
+     "good": [
+      "e4b7",
+      "e4d5"
+     ]
+    }
+   ]
+  },
+  "tactics-pins#0": {
+   "final_wp": 49.0,
+   "goal": "best",
+   "hash": "8a0e7a900c6edc84db83b79366689ec003b65591",
+   "note": "",
+   "solution": [
+    "d4d5",
+    "g7g6",
+    "d5c6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4d5"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "d5c6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "tactics-pins#1": {
+   "final_wp": 53.1,
+   "goal": "best",
+   "hash": "6b4ad5ba74d70a6ff767101858c67f3b8c8bef29",
+   "note": "",
+   "solution": [
+    "f1b5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f1b5",
+      "d2d4",
+      "b1c3",
+      "f1c4",
+      "a2a3",
+      "h2h3",
+      "a2a4",
+      "d2d3",
+      "f1e2",
+      "h2h4",
+      "g2g3",
+      "f1d3"
+     ],
+     "good": [
+      "c2c3",
+      "c2c4",
+      "b2b3",
+      "d1e2",
+      "b1a3",
+      "f3g1"
+     ]
+    }
+   ]
+  },
+  "tactics-remove-defender#0": {
+   "final_wp": 49.2,
+   "goal": "best",
+   "hash": "e64062ccb4d387b418ca4f50fa0381239baf816d",
+   "note": "",
+   "solution": [
+    "g5f6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "g5f6"
+     ],
+     "good": [
+      "b5e8"
+     ]
+    }
+   ]
+  },
+  "tactics-remove-defender#1": {
+   "final_wp": 97.5,
+   "goal": "best",
+   "hash": "c563178916ba349335bda5bf209c1a544f56345b",
+   "note": "",
+   "solution": [
+    "e5f6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e5f6"
+     ],
+     "good": [
+      "d3d8"
+     ]
+    }
+   ]
+  },
+  "tactics-skewers#0": {
+   "final_wp": 75.7,
+   "goal": "best",
+   "hash": "649486bd7c3af1aa691c586b4a2b1c83728b3fdf",
+   "note": "",
+   "solution": [
+    "c2d3",
+    "b5a5",
+    "d3a6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c2d3"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "d3a6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "tactics-skewers#1": {
+   "final_wp": 86.2,
+   "goal": "best",
+   "hash": "09ad4171b6c40e6d5f75534e761033ca75b92f36",
+   "note": "",
+   "solution": [
+    "h1h5",
+    "g7g5",
+    "h5g5",
+    "e5f4",
+    "g5a5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h1h5"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "h5g5"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "g5a5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-cct-scan#0": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "01f3b066510eb2918c72cddd2f5fe88ecc2918f3",
+   "note": "",
+   "solution": [
+    "d5d8"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d5d8"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-cct-scan#1": {
+   "final_wp": 100.0,
+   "goal": "mate",
+   "hash": "70a513d831e15d93ed20d91ed2c4b4dbb2f09c27",
+   "note": "",
+   "solution": [
+    "h6g7"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h6g7"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-cct-scan#2": {
+   "final_wp": 90.9,
+   "goal": "best",
+   "hash": "f4891e44184cb95fa29d20c671f29019d969a19c",
+   "note": "",
+   "solution": [
+    "d4e2",
+    "g1f1",
+    "e2c1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4e2"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "e2c1"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-en-prise#0": {
+   "final_wp": 85.1,
+   "goal": "best",
+   "hash": "7c947da72c201cdc4b7e35c540aaf41b36dbcb1c",
+   "note": "",
+   "solution": [
+    "d1h5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d1h5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-en-prise#1": {
+   "final_wp": 15.3,
+   "goal": "best",
+   "hash": "191b2ba3f21adcd1ffac7d6c23f4ee3ad1b5a639",
+   "note": "",
+   "solution": [
+    "a4b5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "a4b5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-en-prise#2": {
+   "final_wp": 23.3,
+   "goal": "best",
+   "hash": "8072b43d66ac1b0523fc59bfcceead86fa86ef93",
+   "note": "",
+   "solution": [
+    "c5c4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c5c4"
+     ],
+     "good": [
+      "g8f8",
+      "g7g5",
+      "h7h5",
+      "h7h6",
+      "g7g6"
+     ]
+    }
+   ]
+  },
+  "vision-en-prise#3": {
+   "final_wp": 83.3,
+   "goal": "best",
+   "hash": "bd3fa7f8dc6fd6eaf9a6d94966179e4503e7d592",
+   "note": "",
+   "solution": [
+    "d2a5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d2a5"
+     ],
+     "good": [
+      "d2d8"
+     ]
+    }
+   ]
+  },
+  "vision-is-it-safe#0": {
+   "final_wp": 49.2,
+   "goal": "best",
+   "hash": "4348335349024ec18d32e662cc1ef2aafa8f09ac",
+   "note": "",
+   "solution": [
+    "c3e4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c3e4"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-is-it-safe#1": {
+   "final_wp": 51.9,
+   "goal": "best",
+   "hash": "15cd9c28406c724129b99cc5e817579d218ccf98",
+   "note": "",
+   "solution": [
+    "e1g1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e1g1",
+      "c2c3",
+      "b1c3",
+      "b1d2",
+      "a2a4",
+      "h2h3",
+      "c4b3",
+      "a2a3",
+      "c1e3",
+      "c1d2",
+      "d1e2",
+      "c1g5",
+      "c4d5",
+      "c4b5"
+     ],
+     "good": [
+      "d1d2",
+      "f3d2",
+      "b1a3",
+      "f3g5"
+     ]
+    }
+   ]
+  },
+  "vision-is-it-safe#2": {
+   "final_wp": 86.9,
+   "goal": "best",
+   "hash": "c701cda595918b28b47b1aa5622b1e2bf546c6b6",
+   "note": "",
+   "solution": [
+    "c6d4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c6d4",
+      "b6d4"
+     ],
+     "good": [
+      "b6d8"
+     ]
+    }
+   ]
+  },
+  "vision-is-it-safe#3": {
+   "final_wp": 72.8,
+   "goal": "best",
+   "hash": "7decadd4d946ae6481e3f002c044c146bb438df1",
+   "note": "",
+   "solution": [
+    "c6e5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "c6e5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-loose-pieces#0": {
+   "final_wp": 97.5,
+   "goal": "best",
+   "hash": "9266589c05826b8c83164622e37521010155009a",
+   "note": "",
+   "solution": [
+    "d8a5",
+    "c2c3",
+    "a5a4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d8a5"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "a5a4"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-loose-pieces#1": {
+   "final_wp": 82.7,
+   "goal": "best",
+   "hash": "d7b821f5bcaa142522b62335e41d8136ee8dd962",
+   "note": "",
+   "solution": [
+    "f8c5",
+    "g1h1",
+    "c5b6"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f8c5"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "c5b6"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-loose-pieces#2": {
+   "final_wp": 51.7,
+   "goal": "best",
+   "hash": "3d056d34a07d1937c2c129cae532b5b99e24995a",
+   "note": "",
+   "solution": [
+    "f8f1",
+    "d1f1",
+    "b6d4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "f8f1"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "b6d4"
+     ],
+     "good": [
+      "b6d6"
+     ]
+    }
+   ]
+  },
+  "vision-loose-pieces#3": {
+   "final_wp": 84.0,
+   "goal": "best",
+   "hash": "b8d4946ff67ee825b3009abe6c643523c1c5d48c",
+   "note": "",
+   "solution": [
+    "d2a5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d2a5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-piece-values#0": {
+   "final_wp": 88.2,
+   "goal": "best",
+   "hash": "3486cf90e2a49e9e9a0ecbf61139f70cd8265771",
+   "note": "",
+   "solution": [
+    "h1h4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "h1h4"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-piece-values#1": {
+   "final_wp": 86.0,
+   "goal": "best",
+   "hash": "56882621a4246681506cc6f4333250a3c1da38a8",
+   "note": "",
+   "solution": [
+    "e3d4"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "e3d4"
+     ],
+     "good": [
+      "d1b1",
+      "d1e1",
+      "f2f3",
+      "d1g4",
+      "d1d2",
+      "f2f4"
+     ]
+    }
+   ]
+  },
+  "vision-piece-values#2": {
+   "final_wp": 21.7,
+   "goal": "best",
+   "hash": "853c8decfcb4ec22ae6c57abfc9fc7efba569d35",
+   "note": "",
+   "solution": [
+    "d3e5"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d3e5"
+     ],
+     "good": []
+    }
+   ]
+  },
+  "vision-piece-values#3": {
+   "final_wp": 83.9,
+   "goal": "best",
+   "hash": "ea3aa61daedd0a5db95d7ad5cbd7371adf90a55d",
+   "note": "",
+   "solution": [
+    "d4c2",
+    "e1d2",
+    "c2a1"
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "accept": [
+      "d4c2"
+     ],
+     "good": []
+    },
+    {
+     "accept": [
+      "c2a1"
+     ],
+     "good": []
+    }
+   ]
+  }
+ },
+ "engine": "Stockfish 16 d20 v1",
+ "rules_version": 1
+}

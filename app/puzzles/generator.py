@@ -67,6 +67,9 @@ def generate_for_game(game_id: int) -> int:
                         explanation, created_at, due_at, strategies)
                        VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""", row)
                 created += cur.rowcount
+    if created:
+        from . import verified
+        verified.kick()      # hidden until Stockfish has checked them (verify.py)
     return created
 
 

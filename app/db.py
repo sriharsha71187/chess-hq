@@ -20,7 +20,7 @@ _schema_lock = threading.Lock()
 # Bump when SCHEMA/_migrate change. Connections check this cheaply (a read)
 # and skip all setup when current — so request threads never take a write
 # lock just to connect, and page loads can't stall behind the analysis worker.
-SCHEMA_VERSION = 5   # v5: puzzles.strategies (strategy training); v4: games.kid_reviewed_at (pawn march); v3: partial index for the worker claim query
+SCHEMA_VERSION = 6   # v6: puzzle verification (puzzles.verify_*, line_checks); v5: puzzles.strategies (strategy training); v4: games.kid_reviewed_at (pawn march); v3: partial index for the worker claim query
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS games (
@@ -102,9 +102,22 @@ CREATE TABLE IF NOT EXISTS puzzles (
     lapses INTEGER DEFAULT 0,
     retired INTEGER DEFAULT 0,
     strategies TEXT,                     -- JSON list: fork, pin, skewer... (puzzles/strategies.py)
+    -- Stockfish verification (puzzles/verify.py): only 'ok'/'trimmed' are ever shown
+    verify_status TEXT,                  -- NULL = not checked yet | ok | trimmed | rejected
+    verify_note TEXT,
+    verified_with TEXT,                  -- engine, depth and verifier version
+    steps TEXT,                          -- JSON per solver move: {accept: [...], good: [...]}
+    original_solution TEXT,              -- the line before checking, when it was cut short
     UNIQUE(game_id, ply, source)
 );
 CREATE INDEX IF NOT EXISTS idx_puzzles_due ON puzzles(due_at);
+
+-- verification results for lines checked on the fly (Game detective)
+CREATE TABLE IF NOT EXISTS line_checks (
+    key TEXT PRIMARY KEY,                -- sha1 of fen + solution + verifier version
+    result TEXT NOT NULL,                -- JSON from verify.Result.as_dict()
+    checked_at TEXT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS puzzle_attempts (
     id INTEGER PRIMARY KEY,
@@ -259,6 +272,12 @@ def _migrate(conn: sqlite3.Connection) -> None:
         # what idea each puzzle's solution uses; NULL = not tagged yet
         # (strategies.backfill() tags them on first use)
         conn.execute("ALTER TABLE puzzles ADD COLUMN strategies TEXT")
+    pcols = cols("puzzles")
+    for col in ("verify_status", "verify_note", "verified_with", "steps", "original_solution"):
+        # puzzle verification: existing puzzles start unchecked (NULL) and are
+        # hidden until the background checker has passed them
+        if col not in pcols:
+            conn.execute(f"ALTER TABLE puzzles ADD COLUMN {col} TEXT")
     if "completed" not in cols("puzzle_attempts"):
         # completed = the puzzle was finished (with or without help);
         # correct = first-try clean solve (drives spaced repetition)

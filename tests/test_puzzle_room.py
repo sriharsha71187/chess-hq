@@ -15,8 +15,8 @@ def _puzzle(game_id, ply, themes, source="own_blunder", rival=None, retired=0, l
     with db.tx() as conn:
         return conn.execute(
             """INSERT INTO puzzles (source, game_id, ply, fen, solution, themes, difficulty,
-                 rival, created_at, due_at, retired, lapses)
-               VALUES (?, ?, ?, ?, '["e2e4"]', ?, 3, ?, ?, ?, ?, ?)""",
+                 rival, created_at, due_at, retired, lapses, verify_status)
+               VALUES (?, ?, ?, ?, '["e2e4"]', ?, 3, ?, ?, ?, ?, ?, 'ok')""",
             (source, game_id, ply, f"8/8/8/8/8/8/{ply}/8 w - - 0 1", json.dumps(themes),
              rival, util.now_iso(), util.now_iso(), retired, lapses)).lastrowid
 

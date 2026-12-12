@@ -121,7 +121,7 @@ async function lessonView(lessonId, track, main, navigate, opts = {}) {
       finishView: opts.finishView || null,
     });
     player.start(l.drills.map((d, i) => ({
-      id: null, fen: d.fen, solution: d.solution, themes: [],
+      id: null, fen: d.fen, solution: d.solution, steps: d.steps, themes: [],
       difficulty: l.level + 1, source: "lesson",
       explanation: d.explain || d.hint || "", rival: null, reps: 0,
       _hint: d.hint,

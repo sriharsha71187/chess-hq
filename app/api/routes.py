@@ -441,7 +441,17 @@ def puzzle_stats():
 
 @router.post("/puzzles/backfill")
 def puzzle_backfill():
-    return {"created": generator.generate_all_pending()}
+    created = generator.generate_all_pending()
+    from ..puzzles import verified
+    verified.kick()
+    return {"created": created}
+
+
+@router.get("/puzzles/verification")
+def puzzle_verification():
+    """How many puzzles Stockfish has checked, shown, shortened and removed."""
+    from ..puzzles import verified
+    return verified.status()
 
 
 # ------------------------------------------------------------------- rivals

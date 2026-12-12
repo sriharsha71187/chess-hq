@@ -21,6 +21,51 @@ def isolated_config(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def stand_in_verifier(monkeypatch):
+    """Stockfish verification is tested for real in test_puzzle_verification.py.
+    Everywhere else, when the app asks for new puzzles to be checked, a
+    stand-in passes each line as it is (ending in mate if it does), so the
+    pipeline tests can see the puzzles they build."""
+    import chess
+    from app.puzzles import verified, verify
+
+    class PassChecker:
+        label = f"stand-in d0 v{verify.VERSION}"
+
+        def check(self, fen, solution, goal=None, max_first=None, played=None):
+            b, kept = chess.Board(fen), []
+            for u in solution:                  # like the real check: legal moves only,
+                m = chess.Move.from_uci(u)      # ending on the solver's move
+                if m not in b.legal_moves:
+                    break
+                b.push(m)
+                kept.append(u)
+            if len(kept) % 2 == 0:
+                kept = kept[:-1]
+                if kept or b.move_stack:
+                    b.pop()
+            if not kept:
+                return verify.Result("rejected", list(solution), note="illegal")
+            solution = kept
+            return verify.Result(
+                "ok" if kept == list(solution) else "trimmed", list(solution),
+                steps=[{"accept": [solution[i]], "good": []} for i in range(0, len(solution), 2)],
+                goal="mate" if b.is_checkmate() else "best", final_wp=90.0)
+
+    def kick():
+        c = PassChecker()
+        for p in db.rows("SELECT * FROM puzzles WHERE verify_status IS NULL"):
+            verified.verify_row(c, p)
+        from app.coach import review
+        for fen, sol, played in review.lines_to_check():
+            verified.check_line(fen, sol, played, checker=c)
+
+    monkeypatch.setattr(verified, "kick", kick)
+    monkeypatch.setattr(verified, "start", lambda: None)
+    yield
+
+
+@pytest.fixture(autouse=True)
 def fresh_db(tmp_path, monkeypatch):
     """Every test gets an isolated database."""
     monkeypatch.setattr(db, "DB_PATH", tmp_path / "test.db")
@@ -29,6 +74,13 @@ def fresh_db(tmp_path, monkeypatch):
         del db._local.conn
     db.connect()
     yield
+    # a test that started background analysis (e.g. via /api/analyze/reset)
+    # must not leave it running into the next test's database and counters
+    from app.analysis import worker
+    t = worker._thread
+    if t is not None and t.is_alive():
+        t.join(timeout=60)
+    worker._state.update(running=False, done_this_run=0, errors=0, last_error=None)
     if hasattr(db._local, "conn"):
         db._local.conn.close()
         del db._local.conn

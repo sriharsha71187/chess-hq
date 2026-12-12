@@ -6,12 +6,17 @@ Progress is tracked per lesson in the learn_progress table.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
 from .. import db, util
 
 CURRICULUM_PATH = Path(__file__).resolve().parent / "curriculum.json"
+# Stockfish verdict on every drill (tools/verify_curriculum.py). Only drills in
+# here with a matching hash are served: an edited drill stays hidden until it
+# has been checked again.
+MANIFEST_PATH = Path(__file__).resolve().parent / "verified_drills.json"
 
 # Stable chess.com destinations per track — Nirvaan has Premium, so these
 # unlock full courses/drills when he's signed in.
@@ -42,6 +47,34 @@ MOTIF_LESSONS = {
 }
 
 _cache: list | None = None
+_manifest: dict | None = None
+
+
+def drill_hash(d: dict) -> str:
+    raw = json.dumps([d["fen"], d["solution"], d.get("goal")], separators=(",", ":"))
+    return hashlib.sha1(raw.encode()).hexdigest()
+
+
+def _verified() -> dict:
+    global _manifest
+    if _manifest is None:
+        try:
+            _manifest = json.loads(MANIFEST_PATH.read_text()).get("drills", {})
+        except (OSError, ValueError):
+            _manifest = {}
+    return _manifest
+
+
+def verified_drills(lesson: dict) -> list[dict]:
+    """The lesson's drills that Stockfish has passed, each with its verified
+    line and the moves accepted at each step. Unverified drills are left out."""
+    out = []
+    for n, d in enumerate(lesson.get("drills", [])):
+        v = _verified().get(f"{lesson['id']}#{n}")
+        if not v or v.get("hash") != drill_hash(d) or v.get("status") not in ("ok", "trimmed"):
+            continue
+        out.append({**d, "n": n, "solution": v["solution"], "steps": v["steps"]})
+    return out
 
 
 def curriculum() -> list[dict]:
@@ -69,7 +102,7 @@ def overview() -> dict:
             lessons.append({
                 "id": l["id"], "title": l["title"], "level": l["level"],
                 "examples": len(l.get("examples", [])),
-                "drills": len(l.get("drills", [])),
+                "drills": len(verified_drills(l)),
                 "done": bool(p),
                 "score": f"{p['correct']}/{p['total']}" if p and p["total"] else None,
             })
@@ -93,7 +126,8 @@ def lesson(lesson_id: str) -> dict | None:
             if l["id"] == lesson_id:
                 label, url = CHESSCOM_LINKS.get(t["id"], (None, None))
                 p = db.row("SELECT * FROM learn_progress WHERE lesson_id=?", (lesson_id,))
-                return {**l, "track_id": t["id"], "track_title": t["title"],
+                return {**l, "drills": verified_drills(l),
+                        "track_id": t["id"], "track_title": t["title"],
                         "track_emoji": t.get("emoji", ""),
                         "chesscom": {"label": label, "url": url} if url else None,
                         "done": bool(p)}

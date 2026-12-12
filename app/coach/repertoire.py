@@ -267,12 +267,16 @@ def refresh_drills() -> int:
                  f"make it your line.",
                  util.now_iso(), util.now_iso()))
         created += 1
+    if created:
+        from ..puzzles import verified
+        verified.kick()          # drills are shown only once Stockfish passes them
     return created
 
 
 def drill_queue(limit: int = 10) -> list[dict]:
     from ..puzzles import scheduler
     ps = db.rows(
-        """SELECT * FROM puzzles WHERE source='repertoire' AND retired=0
+        f"""SELECT * FROM puzzles WHERE source='repertoire' AND retired=0
+           AND verify_status IN ('ok','trimmed')
            ORDER BY due_at LIMIT ?""", (limit,))
     return [scheduler._public(p) for p in ps]

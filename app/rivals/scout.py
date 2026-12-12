@@ -104,6 +104,8 @@ def build_report(rival_id: int) -> dict:
     weaknesses, prep_positions, extra = _engine_scout(their_games[:ENGINE_PASS_GAMES])
     weapons = extra["weapons"]
     prep_created = _make_prep_puzzles(rival, prep_positions, h2h)
+    from ..puzzles import verified
+    verified.kick()            # prep puzzles are shown only once verified
     patterns = _style_patterns(their_games)
     findings = _findings_english(rival["name"], weapons, weaknesses, patterns,
                                  repertoire, h2h)
@@ -369,10 +371,12 @@ def _learn_plan(name: str, weapons: list[dict], weaknesses: list[dict],
     def puzzles_ready(theme: str | None) -> int:
         if theme:
             return db.scalar(
-                "SELECT COUNT(*) FROM puzzles WHERE rival=? AND retired=0 AND themes LIKE ?",
+                "SELECT COUNT(*) FROM puzzles WHERE rival=? AND retired=0 AND themes LIKE ? "
+                "AND verify_status IN ('ok','trimmed')",
                 (name, f'%"{theme}"%')) or 0
         return db.scalar(
-            "SELECT COUNT(*) FROM puzzles WHERE rival=? AND retired=0", (name,)) or 0
+            "SELECT COUNT(*) FROM puzzles WHERE rival=? AND retired=0 "
+            "AND verify_status IN ('ok','trimmed')", (name,)) or 0
 
     top_white = (repertoire.get("white") or [{}])[0].get("opening")
     top_black = (repertoire.get("black") or [{}])[0].get("opening")

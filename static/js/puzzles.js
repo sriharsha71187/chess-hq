@@ -5,6 +5,8 @@ import { el, post, toast, fmtDate } from "./api.js";
 import { Board } from "./board.js";
 
 export const THEME_LABELS = {
+  // the server drops a theme the verified answer doesn't live up to
+  // (puzzles/verified.py: truthful_themes), so these claims hold
   missed_mate: "Find the mate", missed_capture: "Win material",
   missed_fork: "Fork!", missed_check_tactic: "A check wins",
   moved_en_prise: "Piece safety", left_piece_hanging: "Spot the hanging piece",
@@ -128,7 +130,26 @@ export class PuzzlePlayer {
     if (this.board.locked) return;
     const p = this._cur();
     const expected = p.solution[this.solIdx];
-    if (uci === expected || uci === expected.slice(0, 4)) {
+    // the board sends from+to; a promotion is always to a queen
+    const is = (m) => !!m && (uci === m || uci === m.slice(0, 4));
+    // steps[k] (from the Stockfish check): moves just as good as the answer
+    // (accept) and moves that are good but not the answer (good)
+    const step = (p.steps || [])[this.solIdx >> 1] || {};
+    const alt = (step.accept || []).slice(1).find(is);
+    if (alt && !is(expected)) {
+      // just as good as the answer: never call it wrong
+      this.board.play(alt);
+      this.board.glow(alt.slice(2, 4));
+      return this._solved(true);
+    }
+    if ((step.good || []).some(is)) {
+      this.hadMistake = true;
+      this.board.shake(uci.slice(0, 2));
+      this._say(this.kid ? "Good move! But it's not the one we're looking for — try again 🔍"
+                         : "Good move, but not the one we're looking for — try again.", "");
+      return;
+    }
+    if (is(expected)) {
       this.board.play(expected);
       this.board.glow(expected.slice(2, 4));
       this.solIdx++;
@@ -158,13 +179,15 @@ export class PuzzlePlayer {
     this._say("This piece wants to move…", "");
   }
 
-  async _solved() {
+  async _solved(alternative = false) {
     const p = this._cur();
     const clean = !this.hadMistake && !this.hintUsed;
     this.solvedCount++;
     if (clean) this.firstTryCount++;
     this.board.locked = true;
-    this._say(clean
+    this._say(alternative
+      ? (this.kid ? "That works too — just as strong! ✨" : "That works too — just as strong.")
+      : clean
       ? PRAISE[Math.floor(Math.random() * PRAISE.length)]
       : (this.kid ? "Solved! Next one first try 💪" : "Solved (with help)."), "ok big");
     if (clean) this._burst();

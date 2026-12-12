@@ -80,8 +80,8 @@ def _puzzle(game_id, ply, fen, solution, retired=0, tags=None, source="own_blund
     with db.tx() as conn:
         return conn.execute(
             """INSERT INTO puzzles (source, game_id, ply, fen, solution, themes, difficulty, rival,
-                 created_at, due_at, retired, strategies)
-               VALUES (?, ?, ?, ?, ?, '[]', 3, ?, ?, ?, ?, ?)""",
+                 created_at, due_at, retired, strategies, verify_status)
+               VALUES (?, ?, ?, ?, ?, '[]', 3, ?, ?, ?, ?, ?, 'ok')""",
             (source, game_id, ply, fen, json.dumps(solution), rival, util.now_iso(), util.now_iso(),
              retired, None if tags is None else json.dumps(tags))).lastrowid
 

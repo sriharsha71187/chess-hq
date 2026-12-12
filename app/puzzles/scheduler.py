@@ -10,6 +10,7 @@ import json
 from datetime import datetime, timedelta, timezone
 
 from .. import config, db, util
+from .verified import P_SHOWN, SHOWN
 
 AGAIN_MINUTES = 10
 FIRST_INTERVALS = [1, 3]      # days after 1st and 2nd successful review
@@ -83,17 +84,17 @@ def daily_set(target: int | None = None, rival: str | None = None,
     if rival:
         if theme:
             base = db.rows(
-                """SELECT * FROM puzzles WHERE retired=0 AND rival=? AND themes LIKE ?
+                f"""SELECT * FROM puzzles WHERE retired=0 AND rival=? AND themes LIKE ? AND {SHOWN}
                    ORDER BY due_at LIMIT ?""",
                 (rival, f'%"{theme}"%', target))
         else:
             base = db.rows(
-                "SELECT * FROM puzzles WHERE retired=0 AND rival=? ORDER BY due_at LIMIT ?",
+                f"SELECT * FROM puzzles WHERE retired=0 AND rival=? AND {SHOWN} ORDER BY due_at LIMIT ?",
                 (rival, target))
         return _with_games([_public(p) for p in base])
 
     due = db.rows(
-        """SELECT * FROM puzzles WHERE retired=0 AND rival IS NULL
+        f"""SELECT * FROM puzzles WHERE retired=0 AND rival IS NULL AND {SHOWN}
            AND due_at <= ? AND reps > 0 ORDER BY due_at LIMIT ?""",
         (now, target))
     chosen = list(due)
@@ -101,7 +102,7 @@ def daily_set(target: int | None = None, rival: str | None = None,
     if len(chosen) < target:
         weak = _weak_themes()
         fresh = db.rows(
-            """SELECT * FROM puzzles WHERE retired=0 AND rival IS NULL AND reps=0
+            f"""SELECT * FROM puzzles WHERE retired=0 AND rival IS NULL AND reps=0 AND {SHOWN}
                AND due_at <= ? ORDER BY created_at DESC LIMIT 200""", (now,))
         # weakness-themed first, easiest first inside a theme
         def rank(p):
@@ -139,7 +140,7 @@ def _with_games(puzzles: list[dict]) -> list[dict]:
 # kid page can offer practice by mistake pattern or by game, any time. These
 # sets go through the same /puzzles/{id}/attempt call, so spaced repetition
 # and the march count them exactly like the daily set.
-OWN = "rival IS NULL AND source != 'rival_prep'"
+OWN = f"rival IS NULL AND source != 'rival_prep' AND {SHOWN}"
 
 
 def mine(recent_games: int = 8) -> dict:
@@ -154,7 +155,7 @@ def mine(recent_games: int = 8) -> dict:
         f"""SELECT g.id AS game_id, g.opponent_name AS opponent, g.played_at,
                    g.result, COUNT(p.id) AS count, SUM(p.retired) AS mastered
             FROM puzzles p JOIN games g ON g.id = p.game_id
-            WHERE p.rival IS NULL AND p.source != 'rival_prep'
+            WHERE p.rival IS NULL AND p.source != 'rival_prep' AND {P_SHOWN}
             GROUP BY g.id ORDER BY g.played_at DESC LIMIT ?""", (recent_games,))
     return {
         "total": len(rows),
@@ -189,6 +190,7 @@ def _public(p: dict) -> dict:
         "id": p["id"],
         "fen": p["fen"],
         "solution": json.loads(p["solution"]),
+        "steps": json.loads(p["steps"]) if p.get("steps") else None,
         "themes": json.loads(p["themes"] or "[]"),
         "phase": p["phase"],
         "difficulty": p["difficulty"],
@@ -202,7 +204,7 @@ def _public(p: dict) -> dict:
 
 def stats() -> dict:
     today = util.now_iso()[:10]
-    total = db.scalar("SELECT COUNT(*) FROM puzzles WHERE rival IS NULL") or 0
+    total = db.scalar(f"SELECT COUNT(*) FROM puzzles WHERE rival IS NULL AND {SHOWN}") or 0
     solved_today = db.scalar(
         "SELECT COUNT(DISTINCT puzzle_id) FROM puzzle_attempts "
         "WHERE attempted_at LIKE ? AND completed=1", (today + "%",)) or 0

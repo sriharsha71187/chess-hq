@@ -66,3 +66,12 @@ The original page is unchanged, apart from a button at the bottom that switches 
 **Navigation.** Grouped as Progress, Training, Competition and Coaching under "This week".
 
 **Look.** The kid page's paper, ink, board green, gold and violet, with Lilita One for headings and scoreboard numbers. Body text stays in the system UI face for density. Buttons have a 2px ink outline and a 3px lower edge (lighter than the kid page). Violet marks only the primary action and the active section. A dark theme (tournament hall at night) follows the system setting or the Light / dark toggle.
+
+## Puzzle feedback (`static/js/puzzles.js`, every look)
+
+Every puzzle arrives with `steps` from the Stockfish check (`app/puzzles/verify.py`): for each of his moves, the moves that are just as good (`accept`) and the ones that are good but not the answer (`good`). The board answers honestly:
+- the answer, or any move just as good: solved ("That works too — just as strong!" for an alternative);
+- a good move that isn't the answer: "Good move! But it's not the one we're looking for — try again", with no shake-the-head wording;
+- anything else: the usual gentle nudge ("Not that one — look again").
+
+He is never told a move is wrong when it is as good as the answer. The parent Puzzles page carries one line under the tiles: how many puzzles Stockfish has checked, is checking, shortened and removed, or a warning that new puzzles are paused because Stockfish isn't installed.

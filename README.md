@@ -39,8 +39,8 @@ within moments of syncing.
 | **Insights** | Engine-derived strengths, weaknesses, and opportunities with the evidence behind each — phase leaks, motif patterns (hanging pieces, missed forks), conversion problems, time trouble, tilt sessions, color gaps. Windowed to recent form by default (last 90 days, selectable) so last year's habits don't dilute this month's coaching |
 | **Games** | Every synced game with per-move analysis; click one for its key moments and what should have been played |
 | **Openings** | Score by opening family for each color — plus his real repertoire mined from his own games: the lines he actually plays, plain-English "left book" findings (where he runs out of known moves and what it costs), and a repertoire trainer that drills the repeated positions where his habitual move leaks |
-| **Puzzles** | Generated from his own mistakes and missed tactics, with spaced repetition weighted toward current weaknesses |
-| **Academy** 🎓 | A complete curriculum — 8 tracks, 44 lessons, 119 drills covering board vision, checkmates, tactics, defense, openings, endgames, strategy, and tournament habits. Every position is engine-verified (the test suite re-checks all of them); lessons pair concept text with animated example boards and interactive drills, track progress, and link to matching chess.com Premium practice areas. Every mistake the engine flags links straight to the lesson that fixes it — from game details, insights, and the kid-mode Game detective |
+| **Puzzles** | Generated from his own mistakes and missed tactics, with spaced repetition weighted toward current weaknesses. Every puzzle is checked by Stockfish before he can see it (see *Puzzle accuracy* below) |
+| **Academy** 🎓 | A complete curriculum — 8 tracks, 44 lessons, 119 drills covering board vision, checkmates, tactics, defense, openings, endgames, strategy, and tournament habits. Every drill has been checked by Stockfish and only drills that pass are shown (see *Puzzle accuracy*); lessons pair concept text with animated example boards and interactive drills, track progress, and link to matching chess.com Premium practice areas. Every mistake the engine flags links straight to the lesson that fixes it — from game details, insights, and the kid-mode Game detective |
 | **Rival prep** | Add a regular opponent → head-to-head record, their opening repertoire, their habitual mistakes, and prep puzzles that drill the punishments |
 | **Tournaments** | NWSRS/NW Chess + US Chess events near Seattle/Eastside, national scholastic championships, rating-capped online arenas; track interested → registered → played |
 | **AI Coach** ✨ | Claude-powered coaching layer (see below): per-game commentary, weekly reports, ask-the-coach chat, rival pep talks |
@@ -140,6 +140,32 @@ press Sync when he's played. A minimal cron alternative:
 0 20 * * * curl -s -X POST http://localhost:8425/api/sync > /dev/null
 ```
 
+## Puzzle accuracy
+
+The app should never teach a wrong move, so **no puzzle reaches him until Stockfish
+agrees with it** — puzzles from his games, rival prep, repertoire drills, the Game
+detective and every Academy drill. The rules are in `app/puzzles/verify.py`:
+
+- each move of the answer must be as good as Stockfish's best move (a forced mate
+  must be the fastest one; long queen/rook mates may be a little slower);
+- every other move that is just as good is accepted too ("That works too!"), and
+  moves that are good but not the answer get "Good move, but not the one we're
+  looking for" — never "wrong";
+- the opponent's replies in the line must be his best defence, or the line is cut
+  short before the weak reply;
+- for puzzles from his games, the move he actually played must really have been a
+  mistake;
+- chip labels ("Find the mate", "Win material", "Fork!") are dropped when the
+  checked answer doesn't live up to them.
+
+New puzzles stay hidden until a background checker has passed them (`app/puzzles/verified.py`;
+the parent Puzzles page says how many were checked, shortened or removed). Without
+Stockfish nothing new is shown. The Academy is checked ahead of time:
+`python -m tools.verify_curriculum --update` re-checks new or edited drills and writes
+`app/learn/verified_drills.json`; a drill not in that file (or edited since) isn't shown,
+and the test suite fails until the file is current. Raising `VERSION` in `verify.py`
+re-checks every stored puzzle with the new rules.
+
 ## Tests
 
 ```bash
@@ -150,8 +176,9 @@ cd chess-central && ./.venv/bin/python -m pytest tests/ -q
 generation/uniqueness, spaced repetition, badges, sync record mapping, the
 API surface, engine provenance and re-analysis, OTB game entry, the weekly
 rhythm, loss review, secrets redaction, the PIN gate, and the full Academy
-curriculum (every drill position is re-verified with an engine check). No
-network or Stockfish needed (a built-in 2-ply engine stands in).
+curriculum. No network or Stockfish needed (a built-in 2-ply engine stands in);
+when Stockfish is installed, `tests/test_puzzle_verification.py` also re-checks real
+positions, including the wrong drills the checker caught.
 
 ## Moving this to its own repository
 

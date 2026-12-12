@@ -8,14 +8,16 @@ from __future__ import annotations
 
 import json
 
+import chess
+
 from .. import db, util
 
 
-def queue(limit: int = 5) -> list[dict]:
+def _candidates(limit: int):
+    """(game, turning-point move, solution line) for unreviewed analyzed losses."""
     losses = db.rows(
         """SELECT * FROM games WHERE result='loss' AND analyzed_at IS NOT NULL
            AND reviewed_at IS NULL ORDER BY played_at DESC LIMIT ?""", (limit,))
-    out = []
     for g in losses:
         tp = db.row(
             """SELECT *, (winprob_before - winprob_after) AS wp_drop FROM moves
@@ -23,13 +25,45 @@ def queue(limit: int = 5) -> list[dict]:
                ORDER BY (winprob_before - winprob_after) DESC LIMIT 1""",
             (g["id"],))
         if not tp or (tp["wp_drop"] or 0) < 10:
-            # nothing decisive to learn from — count it reviewed
-            mark(g["id"])
+            yield g, None, None
             continue
         pv = (tp["pv"] or "").split()
         solution = pv[:3] if pv else [tp["best_uci"]]
         if len(solution) % 2 == 0:
             solution = solution[:-1] or [tp["best_uci"]]
+        yield g, tp, solution
+
+
+def lines_to_check(limit: int = 10):
+    """Turning-point lines the background verifier should check ahead of time."""
+    for g, tp, solution in _candidates(limit):
+        if tp:
+            yield tp["fen_before"], solution, tp["uci"]
+
+
+def queue(limit: int = 5) -> list[dict]:
+    """Only turning points whose line Stockfish has verified are offered
+    (puzzles/verify.py). Unchecked ones wait for the background verifier;
+    if the check finds nothing reliable to learn, the game counts reviewed."""
+    from ..puzzles import verified
+    out = []
+    for g, tp, solution in list(_candidates(limit)):
+        if tp is None:
+            # nothing decisive to learn from — count it reviewed
+            mark(g["id"])
+            continue
+        check = verified.cached_line(tp["fen_before"], solution, tp["uci"])
+        if check is None:
+            verified.kick()                  # checks it in the background
+            check = verified.cached_line(tp["fen_before"], solution, tp["uci"])
+            if check is None:
+                continue
+        if check["status"] not in ("ok", "trimmed"):
+            mark(g["id"])
+            continue
+        solution = check["solution"]
+        board = chess.Board(tp["fen_before"])
+        better = board.san(chess.Move.from_uci(solution[0]))
         out.append({
             "game_id": g["id"],
             "opponent": g["opponent_name"],
@@ -37,18 +71,19 @@ def queue(limit: int = 5) -> list[dict]:
             "platform": g["platform"],
             "move_number": (tp["ply"] + 1) // 2,
             "played": tp["san"],
-            "better": tp["best_san"] or tp["best_uci"],
+            "better": better,
             "drop_pct": round(tp["wp_drop"]),
             "motifs": json.loads(tp["motifs"] or "[]"),
             "puzzle": {
                 "id": None,
                 "fen": tp["fen_before"],
                 "solution": solution,
-                "themes": json.loads(tp["motifs"] or "[]"),
+                "steps": check["steps"],
+                "themes": [],
                 "difficulty": 2,
                 "source": "loss_review",
                 "explanation": f"In the game you played {tp['san']}. "
-                               f"{tp['best_san'] or tp['best_uci']} was the move — "
+                               f"{better} was the move — "
                                "this is the moment the game turned.",
                 "rival": None, "reps": 0,
             },

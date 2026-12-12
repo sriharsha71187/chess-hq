@@ -176,7 +176,7 @@ def _post_game_hooks(game_id: int) -> None:
     """Generate puzzles (and optionally AI commentary) once a game is analyzed."""
     try:
         from ..puzzles import generator
-        generator.generate_for_game(game_id)
+        generator.generate_for_game(game_id)   # new puzzles stay hidden until verified
     except Exception:
         traceback.print_exc()
     try:

@@ -12,8 +12,9 @@ import random
 
 from .. import db
 from . import scheduler, strategies
+from .verified import P_SHOWN
 
-OWN = "p.rival IS NULL AND p.source != 'rival_prep'"     # his games, never rival prep
+OWN = f"p.rival IS NULL AND p.source != 'rival_prep' AND {P_SHOWN}"   # his games, verified
 
 
 def _clean(keys) -> list[str]:
