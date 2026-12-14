@@ -3,6 +3,10 @@
 // puzzles that use them: his own recent mistakes first, Academy drills after.
 // It owns no chess logic; the caller plays sets with its own PuzzlePlayer.
 import { get, el, fmtDate } from "./api.js";
+import { pieceNode } from "./pieces.js";
+
+// strategies named after a piece show the drawn piece, not a font glyph
+const PIECE_ICON = { "♗": "B", "♘": "N" };
 
 const PICK_KEY = "chq.train.pick";
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -37,7 +41,8 @@ export async function strategyTrainer(box, { kid = false, onTrain, onPlayOne }) 
       ? (kid ? `${plural(s.mine, "puzzle")} from your games` : `${s.mine} from games · ${s.open} to learn`)
       : "Academy puzzles";
     const b = el("button", { class: kid ? "tr-chip" : "tr-chip ghost", "aria-pressed": String(pick.has(s.id)), title: s.blurb },
-      el("span", { class: "tr-chip-icon", "aria-hidden": "true" }, s.emoji),
+      el("span", { class: `tr-chip-icon${PIECE_ICON[s.emoji] ? " w" : ""}`, "aria-hidden": "true" },
+        PIECE_ICON[s.emoji] ? pieceNode(PIECE_ICON[s.emoji]) : s.emoji),
       el("span", { class: "tr-chip-text" }, el("b", {}, s.label), el("small", {}, own)),
       el("span", { class: "tr-check", "aria-hidden": "true" }, "✓"));
     b.addEventListener("click", () => {

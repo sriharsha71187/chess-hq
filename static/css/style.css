@@ -200,13 +200,20 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .piece-layer { position: absolute; inset: 0; pointer-events: none; }
 .pc { position: absolute; width: 12.5%; height: 12.5%;
   display: flex; align-items: center; justify-content: center;
-  font-size: clamp(24px, 5.6vw, 42px); line-height: 1; cursor: grab;
+  cursor: grab;
   transition: left .22s cubic-bezier(.2,.8,.3,1.1), top .22s cubic-bezier(.2,.8,.3,1.1),
               transform .15s ease, opacity .25s ease;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); z-index: 2; }
+  filter: drop-shadow(0 1.5px 1px rgba(0,0,0,.22)); z-index: 2; }
 .pc.no-anim { transition: none; }
-.pc.w { color: #fff; }
-.pc.b { color: #17171a; }
+.pc .piece-art { width: 92%; height: 92%; }
+/* the drawn pieces (js/pieces.js): one drawing, coloured per side */
+.piece-art { display: block; overflow: visible; }
+.piece-art .f { fill: var(--pc-fill); stroke: var(--pc-line); stroke-width: 4.2; stroke-linejoin: round; stroke-linecap: round; }
+.piece-art .d { fill: none; stroke: var(--pc-detail); stroke-width: 3.6; stroke-linecap: round; }
+.piece-art .e { fill: var(--pc-detail); }
+.piece-art .s { fill: var(--pc-shine); }
+.w > .piece-art { --pc-fill: #fffdf7; --pc-line: #23201a; --pc-detail: #23201a; --pc-shine: transparent; }
+.b > .piece-art { --pc-fill: #34302a; --pc-line: #15130f; --pc-detail: #f3ecdc; --pc-shine: rgb(255 255 255 / .3); }
 .pc.pop { animation: piecePop .3s ease; }
 .pc.dragging { transition: none; transform: scale(1.25); z-index: 10; cursor: grabbing; }
 .pc.captured { opacity: 0; transform: scale(.4); z-index: 1; }
@@ -405,6 +412,7 @@ body.kid main { max-width: 860px; margin: 0 auto; padding: 20px 18px 90px; }
   background: var(--surface, transparent); color: inherit; border: 1px solid var(--baseline); border-radius: 10px; font-weight: 400; }
 .tr-chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
 .tr-chip-icon { font-size: 20px; width: 28px; text-align: center; flex: none; }
+.tr-chip-icon > .piece-art { width: 1.45em; height: 1.45em; margin: 0 auto; }
 .tr-chip-text { display: flex; flex-direction: column; min-width: 0; }
 .tr-chip-text b { font-size: 14px; }
 .tr-chip-text small { font-size: 12px; color: var(--ink-2); }

@@ -14,6 +14,7 @@ import { openLesson, trackView } from "./academy.js";
 import { PuzzlePlayer } from "./puzzles.js";
 import { sparkline } from "./charts.js";
 import { strategyTrainer } from "./training.js";
+import { pieceNode } from "./pieces.js";
 
 const LOOK_KEY = "chq.look";
 const DAY_KEY = "chq.questday";
@@ -24,8 +25,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
 const PIECE = {
-  N: { name: "Knight", glyph: "♞" }, B: { name: "Bishop", glyph: "♝" },
-  R: { name: "Rook", glyph: "♜" }, Q: { name: "Queen", glyph: "♛" }, K: { name: "King", glyph: "♚" },
+  N: { name: "Knight" }, B: { name: "Bishop" }, R: { name: "Rook" }, Q: { name: "Queen" }, K: { name: "King" },
 };
 // where each promoted piece stands in his army, in the order they arrive
 const ARMY_SLOTS = ["b1", "c1", "a1", "d1", "g1", "f1", "h1"];
@@ -132,14 +132,14 @@ function marchBoard(m) {
   }
   // the next piece waits, faint, on e8
   const g = sqXY("e8");
-  wrap.append(el("span", { class: "mb-ghost", style: `left:${g.x}%;top:${g.y}%` }, PIECE[m.next_piece].glyph));
+  wrap.append(el("span", { class: "mb-ghost w", style: `left:${g.x}%;top:${g.y}%` }, pieceNode(m.next_piece)));
   // the army: king plus every promoted piece in its slot
   const army = armyList(m);
   const k = sqXY("e1");
-  wrap.append(el("span", { class: "mb-pc king", style: `left:${k.x}%;top:${k.y}%` }, PIECE.K.glyph));
+  wrap.append(el("span", { class: "mb-pc king w", style: `left:${k.x}%;top:${k.y}%` }, pieceNode("K")));
   army.slice(0, ARMY_SLOTS.length).forEach((p, i) => {
     const { x, y } = sqXY(ARMY_SLOTS[i]);
-    wrap.append(el("span", { class: "mb-pc", "data-slot": String(i), style: `left:${x}%;top:${y}%` }, PIECE[p].glyph));
+    wrap.append(el("span", { class: "mb-pc w", "data-slot": String(i), style: `left:${x}%;top:${y}%` }, pieceNode(p)));
   });
   const at = sqXY("e" + m.rank);
   const pip = el("div", { class: "mb-pip", style: `left:${at.x}%;top:${at.y}%` });
@@ -321,7 +321,7 @@ function promotionCard(m, after) {
   ok.addEventListener("click", done);
   wrap.append(el("div", { class: "q-promo", role: "dialog", "aria-modal": "true", "aria-labelledby": "promo-h" },
     el("div", { class: "lc-ribbon" }, el("span", { id: "promo-h" }, "Promotion!")),
-    el("div", { class: "q-promo-piece", "aria-hidden": "true" }, piece.glyph),
+    el("div", { class: "q-promo-piece w", "aria-hidden": "true" }, pieceNode(army[army.length - 1])),
     el("p", { class: "q-promo-line" }, `Your pawn marched all the way and became a ${piece.name}!`),
     el("p", { class: "q-promo-sub" }, army.length <= ARMY_SLOTS.length
       ? `Your army has ${plural(army.length + 1, "piece")} now. A new pawn starts the next march.`
@@ -553,8 +553,8 @@ export async function armyScreen() {
     const p = sq === "e1" ? "K" : slotOf[sq];
     const nextSlot = ARMY_SLOTS[army.length] === sq;
     rank.append(el("div", { class: `q-rank-sq ${(f.charCodeAt(0) - 96) % 2 ? "d" : "l"}${nextSlot ? " next" : ""}` },
-      p ? el("span", { class: "q-rank-pc" }, PIECE[p].glyph)
-        : nextSlot ? el("span", { class: "q-rank-ghost" }, PIECE[m.next_piece].glyph) : null,
+      p ? el("span", { class: `q-rank-pc w${p === "K" ? " king" : ""}` }, pieceNode(p))
+        : nextSlot ? el("span", { class: "q-rank-ghost w" }, pieceNode(m.next_piece)) : null,
       el("small", {}, sq)));
   }
   main.append(rank);

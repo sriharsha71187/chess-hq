@@ -34,7 +34,6 @@ body.ui-quest {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --font-body: "Andika", "Segoe UI", system-ui, sans-serif;
   --font-display: "Lilita One", "Andika", system-ui, sans-serif;
-  --glyph: "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", serif;
 
   /* shared tokens remapped so the reused lesson and puzzle views join in */
   --page: var(--paper);
@@ -143,10 +142,12 @@ body.ui-quest a { color: var(--royal-deep); font-weight: 700; }
   content: ""; position: absolute; left: 50%; top: 50%; width: 26%; aspect-ratio: 1; translate: -50% -50%;
   border-radius: 50%; background: var(--gold); border: max(2px, 0.4cqw) solid var(--ink); opacity: 0.9;
 }
-.mb-ghost, .mb-pc { display: grid; place-items: center; font: 9.4cqw/1 var(--glyph); pointer-events: none; }
-.mb-ghost { color: var(--gold-deep); opacity: 0.45; }
-.mb-pc { color: #fffdf8; -webkit-text-stroke: max(1.2px, 0.32cqw) var(--ink); paint-order: stroke fill; text-shadow: 0 0.5cqw 0 rgb(35 32 26 / 0.25); }
-.mb-pc.king { color: var(--gold-light); }
+.mb-ghost, .mb-pc { display: grid; place-items: center; pointer-events: none; }
+.mb-ghost .piece-art, .mb-pc .piece-art, .q-rank-pc .piece-art, .q-rank-ghost .piece-art { width: 88%; height: 88%; }
+.mb-pc .piece-art { filter: drop-shadow(0 0.5cqw 0 rgb(35 32 26 / 0.25)); }
+/* his king wears gold; the piece still to come is a faint gold outline */
+.mb-pc.king > .piece-art, .q-rank-pc.king > .piece-art { --pc-fill: var(--gold); }
+.mb-ghost > .piece-art, .q-rank-ghost > .piece-art { --pc-fill: var(--gold-light); --pc-line: var(--gold-deep); --pc-detail: var(--gold-deep); opacity: 0.6; }
 .mb-pc.hidden { visibility: hidden; }
 .mb-pip { z-index: 3; pointer-events: none; }
 .mb-pip .buddy { position: absolute; left: -6%; bottom: 3%; width: 112%; height: 140%; overflow: visible; }
@@ -244,7 +245,7 @@ body.ui-quest .q-note-btn {
 @keyframes q-pop-in { from { opacity: 0; transform: scale(0.85) translateY(20px); } }
 .q-promo-piece {
   width: 150px; height: 150px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center;
-  font: 108px/1 var(--glyph); color: #fffdf8; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  padding: 18px;
   background: radial-gradient(circle, #fff3c4 0 45%, var(--gold) 46% 100%); border: 3px solid var(--ink);
   animation: q-spin-in 0.7s var(--ease-out) 0.15s both;
 }
@@ -300,8 +301,6 @@ body.ui-quest .q-x { width: 52px; height: 52px; padding: 0; border-radius: 50%; 
 /* the puzzle player, as a level */
 body.ui-quest .pz-card { gap: 20px; }
 body.ui-quest .board2 { border: 3.5px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); max-width: 480px; container-type: inline-size; }
-/* pieces scale with the board itself, not the window */
-@supports (width: 1cqw) { body.ui-quest .pc { font-size: 10.4cqw; } }
 /* portrait (iPad upright, phones): board on top, as big as the screen allows */
 @media (max-aspect-ratio: 1/1) {
   body.ui-quest .pz-card { grid-template-columns: 1fr; justify-items: center; }
@@ -317,8 +316,8 @@ body.ui-quest .pz-dots .dot { position: relative; width: 18px; height: 18px; bac
 body.ui-quest .pz-dots .dot.done { background: var(--gold); border-color: var(--ink); }
 body.ui-quest .pz-dots .dot.current { width: 24px; height: 24px; margin-top: -3px; background: var(--go); border-color: var(--ink); transform: none; }
 body.ui-quest .pz-dots .dot.current::after {
-  content: "♟"; position: absolute; left: 50%; bottom: calc(100% + 1px); translate: -50% 0;
-  font: 1.6rem/1 "Apple Symbols", "Segoe UI Symbol", serif; color: var(--ink);
+  content: ""; position: absolute; left: 50%; bottom: calc(100% + 1px); translate: -50% 0;
+  width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ffc928' stroke='%2323201a' stroke-width='6' stroke-linejoin='round'%3E%3Cpath d='M39,55 Q42,69 30,81 L70,81 Q58,69 61,55 Z'/%3E%3Crect x='34' y='48' width='32' height='9' rx='4.5'/%3E%3Ccircle cx='50' cy='35' r='13.5'/%3E%3Crect x='19' y='80' width='62' height='12' rx='6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
   animation: q-hopin 0.45s var(--ease-out) both;
 }
 @keyframes q-hopin { 0% { transform: translate(-18px, 4px); } 50% { transform: translate(-9px, -10px); } 100% { transform: none; } }
@@ -471,9 +470,7 @@ body.ui-quest .q-classic:active, body.ui-quest .q-classic:hover { transform: non
 .q-rank-sq small { position: absolute; bottom: 4%; right: 7%; font: 700 max(9px, 2cqw)/1 var(--font-body); opacity: 0.8; }
 .q-rank-sq.l small { color: var(--sq-d-deep); }
 .q-rank-sq.d small { color: var(--sq-l); }
-.q-rank-pc, .q-rank-ghost { font: 9.4cqw/1 var(--glyph); }
-.q-rank-pc { color: #fffdf8; -webkit-text-stroke: max(1.2px, 0.32cqw) var(--ink); paint-order: stroke fill; }
-.q-rank-ghost { color: var(--gold-deep); opacity: 0.45; }
+.q-rank-pc, .q-rank-ghost { display: grid; place-items: center; width: 100%; height: 100%; }
 .q-rank + .q-sub { margin-top: 12px; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {

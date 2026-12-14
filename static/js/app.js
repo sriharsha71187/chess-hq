@@ -4,6 +4,7 @@ import { lineChart, barChart, sparkline } from "./charts.js";
 import { renderMarkdown } from "./markdown.js";
 import { PuzzlePlayer } from "./puzzles.js";
 import { strategyTrainer } from "./training.js";
+import { pieceNode } from "./pieces.js";
 
 const main = document.getElementById("view");
 const tabs = document.querySelectorAll("nav.side a[data-tab]");
@@ -190,11 +191,10 @@ function trendWord(m) {
 function practiceSection(kid, metrics, pd) {
   const march = kid.march || {};
   const PIECE = { N: "Knight", B: "Bishop", R: "Rook", Q: "Queen" };
-  const GLYPH = { N: "♘", B: "♗", R: "♖", Q: "♕" };
   const file = el("div", { class: "mini-file", "aria-hidden": "true" },
     ...[2, 3, 4, 5, 6, 7, 8].map(r => el("b", {
-      class: r === march.rank ? "pip" : r === 8 ? "goal" : "" },
-      r === march.rank ? "♙" : r === 8 ? GLYPH[march.next_piece] || "" : "")));
+      class: r === march.rank ? "pip w" : r === 8 ? "goal w" : "" },
+      r === march.rank ? pieceNode("P") : r === 8 && PIECE[march.next_piece] ? pieceNode(march.next_piece) : null)));
   const pw = metrics.puzzles_per_week;
   const army = Object.values(march.collected || {}).reduce((a, b) => a + b, 0);
   return section("wk-practice", "Practice", "Is he putting in the work?", ["puzzles", "Puzzles →"],

@@ -76,6 +76,11 @@ body.hq {
   --shadow: none; --lift: 0 2px 0 rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
+/* dark theme: black pieces get a light rim so they stand off the dark squares */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.hq .b > .piece-art { --pc-line: #a39a86; --pc-fill: #100f0c; }
+}
+:root[data-theme="dark"] body.hq .b > .piece-art { --pc-line: #a39a86; --pc-fill: #100f0c; }
 
 body.hq {
   background: var(--page);
@@ -234,6 +239,8 @@ body.hq .toast { border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); b
 .mini-file b:nth-child(even) { background: var(--sq-l); box-shadow: inset 0 0 0 1px var(--grid); }
 .mini-file b.pip { background: var(--gold); box-shadow: inset 0 0 0 1.5px var(--ink); color: #23201a; }
 .mini-file b.goal { outline: 2px dashed var(--gold-deep); outline-offset: -2px; }
+.mini-file .piece-art { width: 88%; height: 88%; }
+.mini-file b.goal > .piece-art { opacity: 0.75; }
 .pr-rhythm { margin-top: 14px; border-top: 1.5px dashed var(--grid); padding-top: 12px; }
 .pr-rhythm .rh-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
 

@@ -3,10 +3,7 @@
 // layer so moves glide, captures fade, and drags follow the pointer.
 // It does NOT validate full chess legality — the puzzle solution is the referee.
 
-const GLYPHS = {
-  K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
-  k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟",
-};
+import { pieceSvg } from "./pieces.js";
 
 export function parseFen(fen) {
   const [placement, turn] = fen.split(" ");
@@ -109,7 +106,7 @@ export class Board {
     const elp = document.createElement("div");
     const isWhite = piece === piece.toUpperCase();
     elp.className = `pc ${isWhite ? "w" : "b"}${popIn ? " pop" : ""}`;
-    elp.textContent = GLYPHS[piece];
+    elp.innerHTML = pieceSvg(piece);
     elp.dataset.piece = piece;
     const { x, y } = this._xy(sq);
     elp.style.left = `${x}%`;
@@ -178,7 +175,7 @@ export class Board {
       elp.style.left = `${x}%`;
       elp.style.top = `${y}%`;
       if (!animate) requestAnimationFrame(() => elp.classList.remove("no-anim"));
-      if (promo) setTimeout(() => { elp.textContent = GLYPHS[this.pos.board[to]]; }, 180);
+      if (promo) setTimeout(() => { elp.innerHTML = pieceSvg(this.pos.board[to]); }, 180);
     }
 
     // castling: king moved two files -> slide the rook
